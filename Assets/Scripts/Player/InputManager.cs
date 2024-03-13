@@ -9,6 +9,7 @@ public class InputManager : MonoBehaviour
     private Vector2 lookInput;
     private bool crouched;
     private bool sprinting;
+    private bool interact;
     private InputController inputController;
     private void Awake(){
 
@@ -21,11 +22,10 @@ public class InputManager : MonoBehaviour
             inputController.PlayerMovement.Move.performed += i => moveInput = i.ReadValue<Vector2>();
             inputController.PlayerMovement.Move.canceled += i => moveInput = Vector2.zero;
             inputController.PlayerMovement.Look.performed += i => lookInput = i.ReadValue<Vector2>();
-            inputController.PlayerMovement.Sprint.performed += i => sprinting = true;
-            inputController.PlayerMovement.Sprint.canceled += i => sprinting = false;
-            inputController.PlayerMovement.Crouch.performed += i => crouched = true;
-            inputController.PlayerMovement.Crouch.canceled += i => crouched = false;
-
+            inputController.PlayerMovement.Sprint.performed += _ => sprinting = true;
+            inputController.PlayerMovement.Sprint.canceled += _ => sprinting = false;
+            inputController.PlayerMovement.Crouch.performed += _ => crouched = true;
+            inputController.PlayerMovement.Crouch.canceled += _ => crouched = false;
         }
         inputController.Enable();
         
@@ -50,5 +50,8 @@ public class InputManager : MonoBehaviour
     }
     public bool isCrouch(){
         return crouched;
+    }
+    public bool isInteract(){
+        return inputController.PlayerMovement.Interact.triggered;
     }
 }

@@ -35,7 +35,6 @@ public class FootstepsController : MonoBehaviour{
 
     void OnControllerColliderHit(ControllerColliderHit hit){
         footstepCooldown = inputManager.isSprint() ? sprintingFootstepCooldown : walkFootstepCooldown;
-        Debug.Log(footstepCooldown);
         if (Time.time - lastFootstepTime >= footstepCooldown && characterController.velocity.magnitude > 0.1f){
             float characterBottom = transform.position.y - characterController.height / 2;
             float tolerance = 0.1f;

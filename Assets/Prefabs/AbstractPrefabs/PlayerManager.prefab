@@ -43,10 +43,13 @@ GameObject:
   - component: {fileID: 8000358549397754843}
   - component: {fileID: 7294684259189097420}
   - component: {fileID: 691892993094451681}
+  - component: {fileID: 6864201373222106540}
   - component: {fileID: 5845345373954291881}
   - component: {fileID: 1517706626314867819}
   - component: {fileID: 706314075749311624}
   - component: {fileID: 779488171419591457}
+  - component: {fileID: 3270180707756774000}
+  - component: {fileID: 5112207488668382023}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -120,6 +123,19 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &6864201373222106540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3569693755801828657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e366ec325910add45be4fabec8d3714e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  distance: 3
 --- !u!136 &5845345373954291881
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -199,6 +215,130 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92aa74938e162ba49b07a428a815eebf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!82 &3270180707756774000
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3569693755801828657}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &5112207488668382023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3569693755801828657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 656a5ef8006485f4d935915c097f7eff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  footstepDataList:
+  - terrainMaterial: {fileID: 13400000, guid: c7f1d364a22105245ba760ae89f1e03a, type: 2}
+    stepClips:
+    - {fileID: 8300000, guid: c67bb5c7d66e321419747d7b072a1fca, type: 3}
+    - {fileID: 8300000, guid: 828a49ed27efa4348b86c1a03b97e4e6, type: 3}
+    - {fileID: 8300000, guid: 2a7b8e1fd686ecd478de8d6c7480ba37, type: 3}
+    - {fileID: 8300000, guid: 56e0dd82dab992b439c45d6d335ee4ee, type: 3}
+  - terrainMaterial: {fileID: 13400000, guid: 66b3ab3c99d13b44681bebe3f01153cc, type: 2}
+    stepClips:
+    - {fileID: 8300000, guid: 8aba0ba55a694d34bb48c0810211998f, type: 3}
+    - {fileID: 8300000, guid: d77021314e9b1e746bb57def8c970d7c, type: 3}
+    - {fileID: 8300000, guid: d86e01c59d838b74cb82f00405092385, type: 3}
+    - {fileID: 8300000, guid: 6a6a6fe1a6a6cd641aeb71c73f582f33, type: 3}
+  footstepCooldown: 0.5
+  walkFootstepCooldown: 0.5
+  sprintingFootstepCooldown: 0.3
 --- !u!1 &5700440432527733776
 GameObject:
   m_ObjectHideFlags: 0
