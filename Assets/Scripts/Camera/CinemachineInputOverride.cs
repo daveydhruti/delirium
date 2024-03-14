@@ -8,7 +8,7 @@ public class CinemachineInputOverride : CinemachineExtension
     [SerializeField] private float clamp = 80.0f;
     [SerializeField] private float yVel = 10.0f;
     [SerializeField] private float xVel = 10.0f;
-
+    public Quaternion RawOrientation;
     private Vector3 startRot;
     protected override void Awake(){
         inputManager = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<InputManager>();
@@ -28,6 +28,7 @@ public class CinemachineInputOverride : CinemachineExtension
                 startRot.y = startRot.y + y*xVel*Time.deltaTime;
                 startRot.y = Math.Clamp(startRot.y, -clamp,clamp);
                 state.RawOrientation = Quaternion.Euler(-startRot.y,startRot.x,0.0f);
+                RawOrientation = Quaternion.Euler(0.0f, startRot.x, 0.0f);
 
             }
         }
