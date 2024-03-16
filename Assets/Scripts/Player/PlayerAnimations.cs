@@ -6,15 +6,36 @@ public class PlayerAnimations : MonoBehaviour
 {
     public GameObject FPSCam;
     private CinemachineInputOverride CineController;
-    // Start is called before the first frame update
+
+    public float maxVerticalAngle = 45f; 
+
+    private Quaternion initialRotation;
+
     void Start()
     {
         CineController = FPSCam.gameObject.GetComponent<CinemachineInputOverride>();
+        initialRotation = transform.localRotation;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        transform.rotation = CineController.RawOrientation;
+        
+        Quaternion horizontalRotation = Quaternion.Euler(0, CineController.RawOrientation.eulerAngles.y, 0);
+
+        
+        float verticalAngle = FPSCam.transform.localEulerAngles.x;
+        
+        if (verticalAngle > 180)
+        {
+            verticalAngle -= 360;
+        }
+        
+        verticalAngle = Mathf.Clamp(verticalAngle, -maxVerticalAngle, maxVerticalAngle);
+
+        
+        Quaternion verticalRotation = Quaternion.Euler(verticalAngle, 0, 0);
+
+        
+        transform.localRotation = initialRotation * horizontalRotation * verticalRotation;
     }
 }
