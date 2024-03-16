@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerAnimations : MonoBehaviour
@@ -9,33 +7,21 @@ public class PlayerAnimations : MonoBehaviour
 
     public float maxVerticalAngle = 45f; 
 
-    private Quaternion initialRotation;
+    private Quaternion initialLocalRotation;
 
-    void Start()
-    {
-        CineController = FPSCam.gameObject.GetComponent<CinemachineInputOverride>();
-        initialRotation = transform.localRotation;
+    void Start(){
+        CineController = FPSCam.GetComponent<CinemachineInputOverride>();
+        initialLocalRotation = transform.localRotation; 
     }
 
-    void Update()
-    {
-        
+    void Update(){ 
         Quaternion horizontalRotation = Quaternion.Euler(0, CineController.RawOrientation.eulerAngles.y, 0);
-
-        
+        transform.rotation = horizontalRotation;
         float verticalAngle = FPSCam.transform.localEulerAngles.x;
-        
-        if (verticalAngle > 180)
-        {
+        if (verticalAngle > 180){
             verticalAngle -= 360;
         }
-        
         verticalAngle = Mathf.Clamp(verticalAngle, -maxVerticalAngle, maxVerticalAngle);
-
-        
-        Quaternion verticalRotation = Quaternion.Euler(verticalAngle, 0, 0);
-
-        
-        transform.localRotation = initialRotation * horizontalRotation * verticalRotation;
+        transform.localRotation = Quaternion.Euler(verticalAngle, initialLocalRotation.eulerAngles.y, initialLocalRotation.eulerAngles.z);
     }
 }
