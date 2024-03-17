@@ -8,11 +8,13 @@ public class PlayerInteractionManager : MonoBehaviour{
     private LayerMask mask;
     private PlayerUI playerUI;
     private InputManager inputManager;
+    private PlayerAnimations animManager;
     private void Awake()
     {
         mask = LayerMask.GetMask("Interactable");
         playerUI = GetComponent<PlayerUI>();
         inputManager = GetComponent<InputManager>();
+        animManager = GameObject.FindGameObjectWithTag("Hands").GetComponent<PlayerAnimations>();
     }
     private void Update()
     {
@@ -26,6 +28,7 @@ public class PlayerInteractionManager : MonoBehaviour{
                 InteractionMaster interactionMaster = hitInfo.collider.GetComponent<InteractionMaster>();
                 playerUI.updateInteractText(interactionMaster.message);
                 if(inputManager.isInteract()){
+                    animManager.playInteractionAnim();
                     interactionMaster.interactable();
                 }
             }

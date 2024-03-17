@@ -4,13 +4,14 @@ public class PlayerAnimations : MonoBehaviour
 {
     public GameObject FPSCam;
     private CinemachineInputOverride CineController;
+    private Animator animator;
 
     public float maxVerticalAngle = 45f; 
 
     private Quaternion initialLocalRotation;
-
-    void Start(){
+    void Awake(){
         CineController = FPSCam.GetComponent<CinemachineInputOverride>();
+        animator = GetComponent<Animator>();
         initialLocalRotation = transform.localRotation; 
     }
 
@@ -23,5 +24,8 @@ public class PlayerAnimations : MonoBehaviour
         }
         verticalAngle = Mathf.Clamp(verticalAngle, -maxVerticalAngle, maxVerticalAngle);
         transform.localRotation = Quaternion.Euler(verticalAngle, initialLocalRotation.eulerAngles.y, initialLocalRotation.eulerAngles.z);
+    }
+    public void playInteractionAnim(){
+        animator.SetTrigger("Pick");
     }
 }
