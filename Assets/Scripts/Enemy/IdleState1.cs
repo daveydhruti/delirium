@@ -33,6 +33,6 @@ public class IdleState1 : State
             return chaseState;
         }
         
-        // return this;
+        return this;
     }
 }
