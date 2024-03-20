@@ -51,6 +51,7 @@ GameObject:
   - component: {fileID: 3270180707756774000}
   - component: {fileID: 5112207488668382023}
   - component: {fileID: 2536836330525042737}
+  - component: {fileID: 1723851865719172140}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -353,6 +354,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   interactText: {fileID: 0}
+--- !u!114 &1723851865719172140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3569693755801828657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa7f2dd08a64e0d48a60f034cf2675d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentItem: {fileID: 0}
+  handTransform: {fileID: 0}
+  dropPoint: {fileID: 0}
+  dropForce: 2
 --- !u!1 &5700440432527733776
 GameObject:
   m_ObjectHideFlags: 0
