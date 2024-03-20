@@ -4,17 +4,26 @@ using UnityEngine;
 
 public class PlayerInventory : MonoBehaviour{
     public PickUpItem currentItem;
+    [SerializeField] private Transform handTransform;
+    [SerializeField] private Transform dropPoint;
+    [SerializeField] private float dropForce = 2.0f;
 
-    public void PickupItem(PickUpItem item)
-    {
-        if (currentItem != null)
-        {
+    public void PickupItem(PickUpItem item){
+        if (currentItem != null){
             DropCurrentItem();
         }
-
         currentItem = item;
-        item.gameObject.SetActive(false);
-        // Optional: Attach the item to the player's hand visually
+        currentItem.transform.SetParent(handTransform);
+        currentItem.transform.localPosition = Vector3.zero;
+        currentItem.transform.localRotation = Quaternion.identity;
+        currentItem.gameObject.SetActive(true);   
+        Rigidbody itemRb = currentItem.GetComponent<Rigidbody>();
+        if (itemRb != null){
+            itemRb.isKinematic = true;
+        }
+        if (currentItem.GetComponent<Collider>()){
+            currentItem.GetComponent<Collider>().enabled = false;
+        }
     }
 
     public void UseCurrentItem()
@@ -33,8 +42,19 @@ public class PlayerInventory : MonoBehaviour{
     {
         if (currentItem != null)
         {
+            currentItem.transform.SetParent(null);
+
+            Rigidbody itemRb = currentItem.GetComponent<Rigidbody>();
+            if (itemRb != null)
+            {
+                itemRb.isKinematic = false;
+                itemRb.AddForce(dropPoint.gameObject.transform.forward * dropForce, ForceMode.Impulse);
+            }
+            if (currentItem.GetComponent<Collider>()){
+                currentItem.GetComponent<Collider>().enabled = true;
+            }
             currentItem.gameObject.SetActive(true);
-            currentItem.transform.position = transform.position + transform.forward;
+            currentItem.transform.position = dropPoint.gameObject.transform.position+ dropPoint.gameObject.transform.forward;
             currentItem = null;
         }
     }
