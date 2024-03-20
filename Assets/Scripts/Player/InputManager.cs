@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,7 +10,6 @@ public class InputManager : MonoBehaviour
     private Vector2 lookInput;
     private bool crouched;
     private bool sprinting;
-    private bool interact;
     private InputController inputController;
     private void Awake(){
 
@@ -53,5 +53,11 @@ public class InputManager : MonoBehaviour
     }
     public bool isInteract(){
         return inputController.PlayerMovement.Interact.triggered;
+    }
+    public bool isUse(){
+        return inputController.PlayerMovement.Use.triggered;
+    }
+    public bool dropItem(){
+        return inputController.PlayerMovement.Drop.triggered;
     }
 }

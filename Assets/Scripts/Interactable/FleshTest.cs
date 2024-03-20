@@ -4,20 +4,13 @@ using UnityEngine;
 
 public class FleshTest : InteractionMaster
 {
-
-    // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
-        
+        isPickupable = true; 
     }
 
-    // Update is called once per frame
-    void Update()
+    protected override void OnPickup()
     {
-        
-    }
-    protected override void Interact()
-    {
-        Debug.Log("Interacted with " + gameObject.name);
+        base.OnPickup();
     }
 }

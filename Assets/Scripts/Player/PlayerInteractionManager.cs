@@ -9,11 +9,14 @@ public class PlayerInteractionManager : MonoBehaviour{
     private PlayerUI playerUI;
     private InputManager inputManager;
     private PlayerAnimations animManager;
+    private PlayerInventory playerInventory;
+
     private void Awake()
     {
         mask = LayerMask.GetMask("Interactable");
         playerUI = GetComponent<PlayerUI>();
         inputManager = GetComponent<InputManager>();
+        playerInventory = GetComponent<PlayerInventory>();
         animManager = GameObject.FindGameObjectWithTag("Hands").GetComponent<PlayerAnimations>();
     }
     private void Update()
@@ -29,10 +32,24 @@ public class PlayerInteractionManager : MonoBehaviour{
                 playerUI.updateInteractText(interactionMaster.message);
                 if(inputManager.isInteract()){
                     animManager.playInteractionAnim();
-                    interactionMaster.interactable();
+                    if(interactionMaster.isPickupable && interactionMaster is PickUpItem pickUpItem){
+                        GetComponent<PlayerInventory>().PickupItem(pickUpItem);
+                    }
+                    else{
+                        interactionMaster.Interactable();
+                    }
                 }
             }
 
+        }
+        else{
+            playerUI.updateInteractText("");
+        }
+        if(inputManager.isUse()){
+            playerInventory.UseCurrentItem();
+        }
+        if(inputManager.dropItem()){
+            playerInventory.DropCurrentItem();
         }
     }
 

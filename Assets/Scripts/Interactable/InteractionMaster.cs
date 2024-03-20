@@ -2,20 +2,24 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class InteractionMaster : MonoBehaviour
-{
-    private  bool isPicked = false;
+public abstract class InteractionMaster : MonoBehaviour{
+    public bool isPickupable = false;
     public string message;
-    public void interactable(){
-        Interact();
-    }
-    protected virtual void Interact(){
 
+    public void Interactable(){
+        if (isPickupable){
+            OnPickup(); 
+        }
+        else{
+            Interact(); 
+        }
     }
-    public virtual void pickUp(){
-        isPicked = true;
+
+    protected virtual void Interact(){
     }
-    public virtual void drop(){
-        isPicked = false;
+
+    protected virtual void OnPickup(){
+        gameObject.SetActive(false);
+        Debug.Log("Picked up: " + gameObject.name);
     }
 }
