@@ -2584,6 +2584,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MonsterRig
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 1a72231f75d4247a290eb51c681b8041, type: 2}
     - target: {fileID: 9068387832599900385, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
@@ -3625,7 +3629,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80e97b37220e25a4ba7674f3071c52e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isPickupable: 0
   message: Pickup
+  isOneTimeUse: 0
 --- !u!43 &1565952095
 Mesh:
   m_ObjectHideFlags: 0
