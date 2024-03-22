@@ -4,6 +4,9 @@ using UnityEngine;
 
 public abstract class PickUpItem : InteractionMaster
 {
+    public Vector3 heldPosition;
+    public Vector3 heldRotation;
+    public Vector3 heldScale;
     public bool isOneTimeUse = false;
 
     public abstract void Use();
