@@ -38,6 +38,7 @@ public class ChaseState1 : State
         if (isHit)
         {
             animator.SetBool("idle", true);
+            agent.isStopped = true;
             return idleState;
         }
         else
