@@ -123,6 +123,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!4 &312972817 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4067656407219319974, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+  m_PrefabInstance: {fileID: 302989794031459827}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &320638042 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8612018023931462350, guid: 5f6d69b765f051744b368522c21e7ccd, type: 3}
@@ -198,6 +203,55 @@ LightingSettings:
   m_PVRTiledBaking: 0
   m_NumRaysToShootPerTexel: -1
   m_RespectSceneVisibilityWhenBakingGI: 0
+--- !u!1 &433218496
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 433218498}
+  - component: {fileID: 433218497}
+  m_Layer: 8
+  m_Name: FollowState
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &433218497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 433218496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b90fbe5434b1a488c91b3bf9f335db9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 1096744114}
+  capsule: {fileID: 312972817}
+  agent: {fileID: 0}
+  chaseState: {fileID: 1402599923}
+  animator: {fileID: 0}
+--- !u!4 &433218498
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 433218496}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1207132837}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &488586872
 GameObject:
   m_ObjectHideFlags: 0
@@ -674,6 +728,22 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8000358549397754843, guid: 83fba5e20c47a554aa63a7ab3e7955bc, type: 3}
   m_PrefabInstance: {fileID: 7870759310055233445}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1207132837 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7925834143769167206, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+  m_PrefabInstance: {fileID: 302989794031459827}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1402599923 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2436797568841197091, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+  m_PrefabInstance: {fileID: 302989794031459827}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7d5f8beeaffa4e8eb0d534ba19a5b04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &2076661235 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 298903758630198444, guid: 83fba5e20c47a554aa63a7ab3e7955bc, type: 3}
@@ -695,6 +765,10 @@ PrefabInstance:
       propertyPath: cameraObj
       value: 
       objectReference: {fileID: 502603348}
+    - target: {fileID: 2436797568841197091, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: FollowState1
+      value: 
+      objectReference: {fileID: 433218497}
     - target: {fileID: 3690954293832478236, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
       propertyPath: m_Name
       value: MonsterRig
@@ -747,9 +821,20 @@ PrefabInstance:
       propertyPath: cameraObj
       value: 
       objectReference: {fileID: 502603348}
+    - target: {fileID: 4543265118402524508, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: FollowState1
+      value: 
+      objectReference: {fileID: 433218497}
+    - target: {fileID: 6442210941810790915, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: currentState
+      value: 
+      objectReference: {fileID: 433218497}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7925834143769167206, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 433218498}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
 --- !u!1001 &3197312082464404873

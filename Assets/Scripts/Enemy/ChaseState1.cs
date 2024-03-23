@@ -9,13 +9,13 @@ public class ChaseState1 : State
     public IdleState1 idleState;
     public NavMeshAgent agent;
     public GameObject capsule;
-    // public IdleState1 idleState;
-    public GameObject cameraObj;
+    public FollowState1 FollowState1;
+    private float chaseRange = 15.0f;
     [SerializeField] Animator animator;
 
     void Awake()
     {
-        agent = GetComponentInParent<UnityEngine.AI.NavMeshAgent>();
+        agent = GetComponentInParent<NavMeshAgent>();
         animator = capsule.GetComponent<Animator>();
     }
 
@@ -25,9 +25,7 @@ public class ChaseState1 : State
     // }
     public override State RunCurrentState()
     {
-        // Debug.DrawRay(cameraObj.transform.position, cameraObj.transform.forward * 100, Color.red); // Extend the length as needed
-
-
+        float distanceToPlayer = Vector3.Distance(capsule.transform.position, player.position);
         Vector3 lookDirection = new Vector3(player.position.x, capsule.transform.position.y, player.position.z);
         capsule.transform.LookAt(lookDirection);
 
@@ -40,6 +38,11 @@ public class ChaseState1 : State
             animator.SetBool("idle", true);
             agent.isStopped = true;
             return idleState;
+        }
+        else if(distanceToPlayer >= chaseRange)
+        {
+            animator.SetBool("idle", false);
+            return FollowState1;
         }
         else
         {
