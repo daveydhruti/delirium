@@ -39,6 +39,9 @@ public class PlayerInventory : MonoBehaviour{
             {
                 currentItem = null;
             }
+            if(currentItem.isThrowable){
+                currentItem = null;
+            }
         }
     }
 
@@ -62,4 +65,5 @@ public class PlayerInventory : MonoBehaviour{
             currentItem = null;
         }
     }
+
 }
