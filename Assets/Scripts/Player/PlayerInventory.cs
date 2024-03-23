@@ -16,6 +16,10 @@ public class PlayerInventory : MonoBehaviour{
         currentItem.transform.SetParent(handTransform);
         currentItem.transform.localPosition = Vector3.zero;
         currentItem.transform.localRotation = Quaternion.identity;
+        item.transform.localPosition = item.heldPosition;
+        item.transform.localEulerAngles = item.heldRotation;
+        item.transform.localScale = item.heldScale;
+
         currentItem.gameObject.SetActive(true);   
         Rigidbody itemRb = currentItem.GetComponent<Rigidbody>();
         if (itemRb != null){
