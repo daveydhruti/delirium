@@ -6,12 +6,12 @@ using UnityEngine.AI;
 public class StateManager : MonoBehaviour
 {
     public State currentState;
-    
-    void Update()
+
+     void Update()
     {
         RunStateMachine();
     }
-
+    
     private void RunStateMachine()
     {
         // assign next state as value returned from running the method RunCurrentState() of the current state

@@ -6,12 +6,39 @@ public class IdleState1 : State
 {
     public State chaseState;
     public Transform player;
-    private float detected = 15.0f;
-    private float looking = 130.0f;
-    // private Animator animator;
+    public GameObject capsule;
+    public FollowState1 FollowState1;
+    private Animator animator;
+    private float chaseRange = 15.0f;
+
+    void Awake()
+    {
+        animator = capsule.GetComponent<Animator>();
+    }
 
     public override State RunCurrentState()
     {
-        return this;
+        float distanceToPlayer = Vector3.Distance(capsule.transform.position, player.position);
+
+        // cast a ray from the camera's position forward
+        Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
+        RaycastHit hit;
+        bool isHit = Physics.Raycast(ray, out hit, 500f, LayerMask.GetMask("Lurker"));
+        if (isHit)
+        {
+            animator.SetBool("idle", true);
+            return this;
+        }
+        else if(distanceToPlayer >= chaseRange)
+        {
+            animator.SetBool("idle", false);
+            return FollowState1;
+        }
+        else
+        {
+            animator.SetBool("idle", false);
+            return chaseState;
+
+        }
     }
 }
