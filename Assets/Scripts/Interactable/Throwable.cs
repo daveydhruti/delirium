@@ -21,14 +21,16 @@ public class Throwable : PickUpItem
     void Throw()
     {
         transform.SetParent(null);
-        if (GetComponent<Rigidbody>()){
-            var rb = GetComponent<Rigidbody>();
+        Vector3 throwDirection = Camera.main.transform.forward;
+        var rb = GetComponent<Rigidbody>();
+        if (rb != null){
             rb.isKinematic = false;
-            rb.AddForce(transform.forward * throwForce, ForceMode.Impulse);
+            rb.AddForce(throwDirection * throwForce, ForceMode.Impulse);
+        }
+        var collider = GetComponent<Collider>();
+        if (collider != null){
+            collider.enabled = true;
         }
 
-        if (GetComponent<Collider>()){
-            GetComponent<Collider>().enabled = true;
-        }
     }
 }
