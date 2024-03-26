@@ -10,7 +10,7 @@ public class FootstepData{
 
 public class FootstepsController : MonoBehaviour{
     private CharacterController characterController;
-    private AudioSource audioSource;
+    [SerializeField] private AudioSource audioSource;
     private InputManager inputManager;
     private float lastFootstepTime;
     [SerializeField] private List<FootstepData> footstepDataList = new List<FootstepData>();
@@ -19,12 +19,12 @@ public class FootstepsController : MonoBehaviour{
     [SerializeField] private float sprintingFootstepCooldown = 0.3f;
     private Dictionary<PhysicMaterial, AudioClip[]> footstepSounds = new Dictionary<PhysicMaterial, AudioClip[]>();
     private Coroutine fadeOutCoroutine;
+    [SerializeField] private AudioSource breathingsource;
     private int lastPlayed = 999;
 
     private void Awake(){
         inputManager = GetComponent<InputManager>();
-        audioSource = GetComponent<AudioSource>();
-        characterController = GetComponent<CharacterController>();
+        characterController = GetComponent<CharacterController>();   
     }
 
     private void Start(){
@@ -32,7 +32,17 @@ public class FootstepsController : MonoBehaviour{
             footstepSounds[data.terrainMaterial] = data.stepClips;
         }
     }
+    void Update() {
+    HandleBreathingSound();
+    }
 
+    void HandleBreathingSound() {
+        if (inputManager.isSprint() && characterController.isGrounded && !breathingsource.isPlaying) {
+            breathingsource.Play();
+        } else if ((!inputManager.isSprint() || !characterController.isGrounded) && breathingsource.isPlaying) {
+            breathingsource.Stop();
+        }
+    }
     void OnControllerColliderHit(ControllerColliderHit hit){
         footstepCooldown = inputManager.isSprint() ? sprintingFootstepCooldown : walkFootstepCooldown;
         if (Time.time - lastFootstepTime >= footstepCooldown && characterController.velocity.magnitude > 0.1f){
