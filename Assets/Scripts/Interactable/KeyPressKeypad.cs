@@ -8,8 +8,11 @@ public class NewBehaviourScript : InteractionMaster
     [SerializeField] private string digit;
     private KeypadController keypadController; 
     private Animator animator;    
+    private AudioSource audioSource;
+    [SerializeField] private AudioClip press;
     void Awake(){
         animator = GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
         keypadController = GetComponentInParent<KeypadController>();
     }
 
@@ -18,6 +21,7 @@ public class NewBehaviourScript : InteractionMaster
         base.Interact();
         keypadController.ButtonPressed(digit);
         animator.Play(digit);
+        audioSource.PlayOneShot(press);
 
         
     }
