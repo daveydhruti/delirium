@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.InteropServices.WindowsRuntime;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -59,5 +60,8 @@ public class InputManager : MonoBehaviour
     }
     public bool dropItem(){
         return inputController.PlayerMovement.Drop.triggered;
+    }
+    public bool lazerHeld(){
+        return inputController.PlayerMovement.Use.IsPressed();
     }
 }
