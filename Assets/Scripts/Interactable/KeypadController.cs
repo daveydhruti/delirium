@@ -13,6 +13,7 @@ public class KeypadController : MonoBehaviour
     [SerializeField] private Color redStatic = new Color(2.08805f,0f,0f,0f); 
     [SerializeField] private Color greyStatic = new Color(1.031446f,1.031446f,1.031446f,0f);
     [SerializeField] private AudioClip wrongPasswordSound;
+    [SerializeField] private AudioClip unlock;
     private AudioSource audioSource;
     void Awake()
     {
@@ -49,7 +50,8 @@ public class KeypadController : MonoBehaviour
         if (enteredPassword == correctPassword)
         {
             keypadMaterial.SetColor("_Color",greenStatic);
-            Debug.Log("Unlocked");
+            audioSource.PlayOneShot(unlock);
+            doSomething();
 
         }
         else
@@ -64,5 +66,8 @@ public class KeypadController : MonoBehaviour
         keypadMaterial.SetColor("_Color", greyStatic);
         enteredPassword = "";
         UpdateDisplay();
+    }
+    private void doSomething(){
+
     }
 }
