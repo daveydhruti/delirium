@@ -1,0 +1,36 @@
+1. Player:
+a -> player sounds: breathing
+
+2. Brute:
+a -> main functionality (states)
+    - patrolling 
+    - searching 
+    - chasing
+b -> approaching sounds
+c -> creating death screen - asad
+d -> implementing death screen
+e -> being influenced by sound in general
+
+3. Lurker:
+a -> approaching sounds
+b -> implementing death screen 
+c -> implmenting in main scene
+d -> nav mesh in main scene
+
+Overall sys:
+a -> throwing sounds
+
+b -> keypad - functionality
+
+c -> vent - abhinav
+d -> cutscenes - riffat
+
+e -> puzzles 
+    - filling fuel -> gaurang
+    - random order lever pulling - gaurang
+    - astroids shooting - abhinav
+    - autopsy - gaurang
+
+f -> sanity meter/ saferoom functionality - riffat
+g -> fleshroom -> abhinav/gaurang
+h -> creepy background music throughout

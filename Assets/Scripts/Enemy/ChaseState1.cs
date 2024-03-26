@@ -12,17 +12,15 @@ public class ChaseState1 : State
     public FollowState1 FollowState1;
     private float chaseRange = 15.0f;
     [SerializeField] Animator animator;
+    [SerializeField] AudioSource licking;
 
     void Awake()
     {
         agent = GetComponentInParent<NavMeshAgent>();
         animator = capsule.GetComponent<Animator>();
+        licking = capsule.GetComponent<AudioSource>();
     }
 
-    // void OnDrawGizmos()
-    // {
-    //     Debug.DrawRay(cameraObj.transform.position, cameraObj.transform.forward, Color.red);
-    // }
     public override State RunCurrentState()
     {
         float distanceToPlayer = Vector3.Distance(capsule.transform.position, player.position);
@@ -47,6 +45,9 @@ public class ChaseState1 : State
         else
         {
             animator.SetBool("idle", false);
+            if(!licking.isPlaying){
+                licking.Play();
+            }
             agent.SetDestination(player.position);
             return this;
         }

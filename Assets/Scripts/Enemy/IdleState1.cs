@@ -10,16 +10,20 @@ public class IdleState1 : State
     public FollowState1 FollowState1;
     private Animator animator;
     private float chaseRange = 15.0f;
+    [SerializeField] AudioSource licking;
 
     void Awake()
     {
         animator = capsule.GetComponent<Animator>();
+        licking = capsule.GetComponent<AudioSource>();
     }
 
     public override State RunCurrentState()
     {
         float distanceToPlayer = Vector3.Distance(capsule.transform.position, player.position);
-
+        if(licking.isPlaying){
+                licking.Stop();
+            }
         // cast a ray from the camera's position forward
         Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
         RaycastHit hit;
