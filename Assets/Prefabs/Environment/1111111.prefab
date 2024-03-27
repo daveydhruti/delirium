@@ -1205,6 +1205,7 @@ MonoBehaviour:
   redStatic: {r: 2.08805, g: 0, b: 0, a: 0}
   greyStatic: {r: 1.031446, g: 1.031446, b: 1.031446, a: 0}
   wrongPasswordSound: {fileID: 8300000, guid: 81b20bc20104b26448a66b4130500a68, type: 3}
+  unlock: {fileID: 8300000, guid: e9decd4636e401a42898a4b0e80458e8, type: 3}
 --- !u!82 &5221003091576999583
 AudioSource:
   m_ObjectHideFlags: 0

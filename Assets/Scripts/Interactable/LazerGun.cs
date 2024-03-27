@@ -7,52 +7,85 @@ public class LazerGun : PickUpItem
     [SerializeField] private Transform muzzlePoint;
     private LineRenderer lineRenderer;
     private InputManager inputManager;
-    [SerializeField] float beamLength;
+    private PlayerInventory playerInventory;
+    [SerializeField] private float beamLength = 100f;
+    [SerializeField] private ParticleSystem muzzleParticle;
+    [SerializeField] private ParticleSystem hitParticle;
+    private Vector3 previousHitPosition = Vector3.positiveInfinity; // Initialize to a position that's guaranteed to be different
+
     void Awake()
     {
         lineRenderer = GetComponentInChildren<LineRenderer>();
         inputManager = GameObject.FindGameObjectWithTag("Player").GetComponent<InputManager>();
+        playerInventory = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInventory>();
         lineRenderer.enabled = false;
-
     }
 
     void Start()
     {
         isPickupable = true;
-        
-        
     }
+
     void Update()
     {
-        if(inputManager.lazerHeld()){
+        if (inputManager.lazerHeld() && playerInventory.currentItem == this)
+        {
             FireLaser();
-
+            UpdateHitParticlePosition();
         }
-        else {
-            stopLazer();
+        else
+        {
+            StopLazer();
         }
     }
-    private void FireLaser(){
+
+    private void FireLaser()
+    {
         lineRenderer.enabled = true;
         lineRenderer.SetPosition(0, muzzlePoint.position);
-        lineRenderer.SetPosition(1, muzzlePoint.position + muzzlePoint.forward * beamLength); 
-    }
-    private void stopLazer(){
-        lineRenderer.enabled = false;
 
+        if (!muzzleParticle.isPlaying)
+        {
+            muzzleParticle.Play();
+        }
     }
-    private void FixedUpdate()
+
+    private void UpdateHitParticlePosition()
     {
-        if(!lineRenderer.enabled) return;
-
-        Ray ray = new Ray(muzzlePoint.position, muzzlePoint.forward);
+        Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
         RaycastHit hit;
-        bool raycastInfo = Physics.Raycast(ray, out hit, beamLength);
-        Vector3 hitpos = raycastInfo ? hit.point : muzzlePoint.position + muzzlePoint.forward * beamLength;
-        lineRenderer.SetPosition(0,muzzlePoint.position);
-        lineRenderer.SetPosition(1,hitpos);
-
+        if (Physics.Raycast(ray, out hit, beamLength))
+        {
+            if (hitParticle && Vector3.Distance(previousHitPosition, hit.point) > 0.01f)
+            {
+                hitParticle.transform.position = hit.point;
+                if (!hitParticle.isPlaying)
+                {
+                    hitParticle.Play();
+                }
+                previousHitPosition = hit.point;
+            }
+            lineRenderer.SetPosition(1, hit.point);
+        }
+        else
+        {
+            lineRenderer.SetPosition(1, ray.GetPoint(beamLength));
+        }
     }
-    public override void Use(){ 
+
+    private void StopLazer()
+    {
+        if (lineRenderer.enabled)
+        {
+            lineRenderer.enabled = false;
+            muzzleParticle.Stop();
+            hitParticle.Stop();
+            previousHitPosition = Vector3.positiveInfinity; // Reset to ensure hit particle position is updated next time
+        }
+    }
+
+    public override void Use()
+    {
+        // Implement specific 'Use' behavior for the LazerGun here if needed
     }
 }

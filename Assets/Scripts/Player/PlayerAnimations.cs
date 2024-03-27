@@ -28,4 +28,10 @@ public class PlayerAnimations : MonoBehaviour
     public void playInteractionAnim(){
         animator.SetTrigger("Pick");
     }
+    public bool isHoldingLazer(){
+        return animator.GetBool("GunHolding");
+    }
+    public void setHoldingLazer(bool val){
+        animator.SetBool("GunHolding",val);
+    }
 }

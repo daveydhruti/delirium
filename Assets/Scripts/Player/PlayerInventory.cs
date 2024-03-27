@@ -7,12 +7,20 @@ public class PlayerInventory : MonoBehaviour{
     [SerializeField] private Transform handTransform;
     [SerializeField] private Transform dropPoint;
     [SerializeField] private float dropForce = 2.0f;
+    [SerializeField] private PlayerAnimations anim;
+
 
     public void PickupItem(PickUpItem item){
         if (currentItem != null){
+            if(anim.isHoldingLazer()){
+                anim.setHoldingLazer(false);
+            }
             DropCurrentItem();
         }
         currentItem = item;
+        if(currentItem.CompareTag("Lazer")){
+            anim.setHoldingLazer(true);
+        }
         currentItem.transform.SetParent(handTransform);
         currentItem.transform.localPosition = Vector3.zero;
         currentItem.transform.localRotation = Quaternion.identity;
@@ -63,6 +71,7 @@ public class PlayerInventory : MonoBehaviour{
             currentItem.gameObject.SetActive(true);
             currentItem.transform.position = dropPoint.gameObject.transform.position+ dropPoint.gameObject.transform.forward;
             currentItem = null;
+            anim.setHoldingLazer(false);
         }
     }
 

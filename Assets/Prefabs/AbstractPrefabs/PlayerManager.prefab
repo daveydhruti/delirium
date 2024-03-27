@@ -373,6 +373,7 @@ MonoBehaviour:
   handTransform: {fileID: 0}
   dropPoint: {fileID: 0}
   dropForce: 2
+  anim: {fileID: 0}
 --- !u!82 &6643920627881433978
 AudioSource:
   m_ObjectHideFlags: 0
