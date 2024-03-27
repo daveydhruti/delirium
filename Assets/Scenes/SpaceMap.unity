@@ -8356,8 +8356,36 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1096744114}
     - target: {fileID: 1657317064781363612, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: m_Pitch
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 1657317064781363612, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: Priority
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 1657317064781363612, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: MaxDistance
+      value: 499.57
+      objectReference: {fileID: 0}
+    - target: {fileID: 1657317064781363612, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: DopplerLevel
+      value: 0.52
+      objectReference: {fileID: 0}
+    - target: {fileID: 1657317064781363612, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
       propertyPath: m_PlayOnAwake
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1657317064781363612, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: spreadCustomCurve.m_Curve.Array.data[0].value
+      value: 0.6333333
+      objectReference: {fileID: 0}
+    - target: {fileID: 1657317064781363612, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 0.213
+      objectReference: {fileID: 0}
+    - target: {fileID: 1657317064781363612, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: reverbZoneMixCustomCurve.m_Curve.Array.data[0].value
+      value: 0.528
       objectReference: {fileID: 0}
     - target: {fileID: 2436797568841197091, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
       propertyPath: player
@@ -8367,21 +8395,37 @@ PrefabInstance:
       propertyPath: m_Name
       value: MonsterRig
       objectReference: {fileID: 0}
+    - target: {fileID: 3690954293832478236, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4003976375504958840, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: m_Height
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4003976375504958840, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: m_Radius
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 4003976375504958840, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
       propertyPath: m_WalkableMask
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4003976375504958840, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: m_StoppingDistance
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4067656407219319974, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4
+      value: -101.56
       objectReference: {fileID: 0}
     - target: {fileID: 4067656407219319974, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: -0.168
       objectReference: {fileID: 0}
     - target: {fileID: 4067656407219319974, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -18.44
+      value: -74.64
       objectReference: {fileID: 0}
     - target: {fileID: 4067656407219319974, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
       propertyPath: m_LocalRotation.w
@@ -8415,6 +8459,18 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1096744114}
+    - target: {fileID: 5523162143176929641, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: m_Radius
+      value: 3.5590587
+      objectReference: {fileID: 0}
+    - target: {fileID: 5523162143176929641, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: m_Center.x
+      value: -0.021023018
+      objectReference: {fileID: 0}
+    - target: {fileID: 5523162143176929641, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: m_Center.z
+      value: 1.2376007
+      objectReference: {fileID: 0}
     - target: {fileID: 6442210941810790915, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
       propertyPath: currentState
       value: 
@@ -10590,6 +10646,10 @@ PrefabInstance:
       propertyPath: footstepDataList.Array.data[3].stepClips.Array.data[3]
       value: 
       objectReference: {fileID: 8300000, guid: 6a6a6fe1a6a6cd641aeb71c73f582f33, type: 3}
+    - target: {fileID: 6643920627881433978, guid: 83fba5e20c47a554aa63a7ab3e7955bc, type: 3}
+      propertyPath: m_Volume
+      value: 0.136
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2536836330525042737, guid: 83fba5e20c47a554aa63a7ab3e7955bc, type: 3}
     m_RemovedGameObjects: []
