@@ -3627,6 +3627,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1355723511}
   m_SourcePrefab: {fileID: 100100000, guid: 17bba291244e158459ec82176a64ca86, type: 3}
+--- !u!114 &678816274 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 645004973163189119, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+  m_PrefabInstance: {fileID: 2058192918}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b90fbe5434b1a488c91b3bf9f335db9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &698710760 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4926847111049740922, guid: 17bba291244e158459ec82176a64ca86, type: 3}
@@ -8344,6 +8355,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1096744114}
+    - target: {fileID: 1657317064781363612, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2436797568841197091, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
       propertyPath: player
       value: 
@@ -8400,6 +8415,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1096744114}
+    - target: {fileID: 6442210941810790915, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+      propertyPath: currentState
+      value: 
+      objectReference: {fileID: 678816274}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

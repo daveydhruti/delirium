@@ -31,14 +31,11 @@ public class FollowState1 : State
 
         if (distanceToPlayer < chaseRange)
         {
-            agent.speed =1f;
-            if(!licking.isPlaying){
-                licking.Play();
-            }
-            agent.SetDestination(player.position);
+            agent.speed =0.3f;
             return chaseState;
         }
         else{
+            agent.SetDestination(player.position);
             return this;
         }
     }
