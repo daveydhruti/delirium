@@ -9,6 +9,7 @@ TagManager:
   - Hands
   - MiniMapUI
   - Lazer
+  - Waypoint
   layers:
   - Default
   - TransparentFX
