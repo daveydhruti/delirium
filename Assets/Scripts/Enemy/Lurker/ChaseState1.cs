@@ -34,7 +34,7 @@ public class ChaseState1 : State
         if (distanceToPlayer <= agent.stoppingDistance)
         {
             animator.CrossFade("death",0.28f);
-            agent.isStopped = true;
+            // agent.isStopped = true;
             return this;
         }
         else if (isHit)
