@@ -218,15 +218,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 118.8
+      value: -101.56
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.14
+      value: -0.168
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -75.3
+      value: -74.64
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -380,6 +380,16 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 1a72231f75d4247a290eb51c681b8041, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
+      propertyPath: m_WarningMessage
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'mixamorig:RightFoot'\n\tTransform 'mixamorig:LeftLeg'\n\tTransform
+        'mixamorig:LeftHand'\n\tTransform 'mixamorig:LeftToeBase'\n\tTransform 'mixamorig:Spine1'\n\tTransform
+        'mixamorig:Spine2'\n\tTransform 'mixamorig:RightUpLeg'\n\tTransform 'mixamorig:RightForeArm'\n\tTransform
+        'mixamorig:LeftUpLeg'\n\tTransform 'mixamorig:Head'\n\tand more ...\n\tFrom
+        animation clip 'Armature|Armature|Armature|Armature|mixamo.com|Layer0'"
+      objectReference: {fileID: 0}
     - target: {fileID: 6386480451222621022, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
       propertyPath: m_Layer
       value: 8
