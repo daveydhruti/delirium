@@ -33,7 +33,7 @@ public class ChaseState1 : State
         bool isHit = Physics.Raycast(ray, out hit, 500f, LayerMask.GetMask("Lurker"));
         if (distanceToPlayer <= agent.stoppingDistance)
         {
-            animator.SetTrigger("death");
+            animator.CrossFade("death",0.28f);
             agent.isStopped = true;
             return this;
         }
