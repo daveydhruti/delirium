@@ -10,6 +10,7 @@ TagManager:
   - MiniMapUI
   - Lazer
   - Waypoint
+  - Bullet
   layers:
   - Default
   - TransparentFX
