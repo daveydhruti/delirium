@@ -31,10 +31,10 @@ public class FollowState1 : State
 
         if (distanceToPlayer < chaseRange)
         {
-            agent.speed =0.3f;
             return chaseState;
         }
         else{
+            agent.speed =0.3f;
             agent.SetDestination(player.position);
             return this;
         }

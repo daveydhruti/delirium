@@ -218,15 +218,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -12
+      value: 118.8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: 0.14
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -54
+      value: -75.3
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -275,6 +275,18 @@ PrefabInstance:
     - target: {fileID: -6190138565703897081, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5861409178561632961, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 961.5386
+      objectReference: {fileID: 0}
+    - target: {fileID: -5861409178561632961, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.6923084
+      objectReference: {fileID: 0}
+    - target: {fileID: -5861409178561632961, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -223.07695
       objectReference: {fileID: 0}
     - target: {fileID: -5424213705957445524, guid: 759206b34881a4448be6d1a97dc7b3c7, type: 3}
       propertyPath: m_Layer
@@ -445,7 +457,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 562b6a71af27d4a2e8b8c955fb0b1925, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentState: {fileID: 0}
+  currentState: {fileID: 645004973163189119}
 --- !u!195 &4003976375504958840
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -455,18 +467,18 @@ NavMeshAgent:
   m_GameObject: {fileID: 3690954293832478236}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.5
+  m_Radius: 5
   m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
-  m_StoppingDistance: 0
+  m_StoppingDistance: 2
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 2
+  m_Height: 8
   m_BaseOffset: 0
-  m_WalkableMask: 4294967295
+  m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
 --- !u!136 &5523162143176929641
 CapsuleCollider:
@@ -487,10 +499,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 4.336775
+  m_Radius: 3.5590587
   m_Height: 11.973387
   m_Direction: 1
-  m_Center: {x: 0.3542648, y: 5.989912, z: 1.6400301}
+  m_Center: {x: -0.021023018, y: 5.989912, z: 1.2376007}
 --- !u!82 &1657317064781363612
 AudioSource:
   m_ObjectHideFlags: 0
@@ -502,17 +514,17 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 43186791c0dcf174f9a66052487c2106, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
-  m_Pitch: 1
+  m_Pitch: 0.65
   Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 0.108673096
-  MaxDistance: 500
+  Priority: 64
+  DopplerLevel: 0.52
+  MinDistance: 0.46428108
+  MaxDistance: 499.57
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -547,7 +559,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.213
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -562,7 +574,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.6333333
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -577,7 +589,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
+      value: 0.528
       inSlope: 0
       outSlope: 0
       tangentMode: 0
