@@ -17,12 +17,14 @@ public class SearchStateB : State
     public PatrolStateB patrolStateB;
 
     // sight 
-    public float fieldOfViewAngle = 90f;
+    private float fieldOfViewAngle = 180f;
 
     // sound 
     private List<Sound.SoundType> soundTypes = new List<Sound.SoundType> { Sound.SoundType.Test, Sound.SoundType.Breathing, Sound.SoundType.Throwable };
     private bool throwable = false;
     private float soundRange = 25f;
+    
+    [SerializeField] AudioSource growl;
 
 
     void Awake()
@@ -38,12 +40,24 @@ public class SearchStateB : State
     {
         Debug.Log("Search State");
         HeardSound();
+        if (!growl.isPlaying)
+        {
+            growl.Play();
+        }
 
         // if the player is in sight, chase the player
         if (IsPlayerInSight()) {
             Debug.Log("SearchStateB: Player in sight");
+            animator.SetBool("run", true);
+            animator.SetBool("idle", false);
+            // set the speed of the agent to 6.0f
+            agent.speed = 6.0f;
             return chaseStateB;
         }
+
+        animator.SetBool("run", false);
+        animator.SetBool("idle", false);
+        agent.speed = 3.5f;
 
         if (patrolStateB.mostRecentSound == null) {
             Debug.Log("SearchStateB: No sound heard");

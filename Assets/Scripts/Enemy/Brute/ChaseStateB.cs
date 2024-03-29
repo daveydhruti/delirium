@@ -23,7 +23,7 @@ public class ChaseStateB : State
     public PatrolStateB patrolStateB;
 
      // sight 
-    public float fieldOfViewAngle = 90f;
+    private float fieldOfViewAngle = 180f;
 
     void Awake()
     {
@@ -38,17 +38,31 @@ public class ChaseStateB : State
         if (gameOver) {
             Debug.Log("ChaseStateB: Game over");
             // stop the enemy from moving
+            animator.SetBool("idle", true);
+            agent.speed = 0f;
             agent.isStopped = true;
             return this;
         }
+
+
+        animator.SetBool("idle", false);
+        animator.SetBool("run", true);
+        agent.speed = 0f;
+
 
         if (HeardSound()) {
             Debug.Log("ChaseStateB: Heard sound");
         }
 
 
-        if (!source.isPlaying && !played) //If already playing a sound, don't allow overlapping sounds 
+        if (!source.isPlaying && !played) {
+            // distance between player and enemy
+            float distance = Vector3.Distance(capsule.transform.position, player.transform.position); 
+            float volume = 1f - Mathf.Clamp01(distance / soundRange); // Adjust volume based on distance
+            source.volume = volume;
+
             source.Play();
+        }
 
         // while the player is in sight, chase the player
         if (IsPlayerInSight()) {
