@@ -47,7 +47,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   searchStateB: {fileID: 7243970930816846939}
   chaseStateB: {fileID: 3689716999946614869}
-  speed: 8
+  agentRunSpeed: 6
+  agentWalkSpeed: 3.5
   growl: {fileID: 8896439393257179373}
 --- !u!82 &8896439393257179373
 AudioSource:
@@ -60,7 +61,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: a29ff8821af813e4c93122b82bbf9997, type: 3}
-  m_PlayOnAwake: 0
+  m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -70,9 +71,9 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 35
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -113,8 +114,8 @@ AudioSource:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.24190113
-      value: 0.95885515
+      time: 0.57780814
+      value: 0.9984975
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -281,7 +282,7 @@ Transform:
   m_GameObject: {fileID: 1455408545525558049}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -117.05749, y: -0.4537058, z: 23.238228}
+  m_LocalPosition: {x: -45.8, y: 0.73, z: -21.6}
   m_LocalScale: {x: 1.75, y: 1.75, z: 1.75}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -402,9 +403,9 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 35
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -445,8 +446,8 @@ AudioSource:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.25248116
-      value: 0.9899969
+      time: 0.57086724
+      value: 0.9999075
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -708,7 +709,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: a29ff8821af813e4c93122b82bbf9997, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -718,9 +719,9 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 35
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -761,8 +762,8 @@ AudioSource:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.24719065
-      value: 0.9822146
+      time: 0.5736601
+      value: 0.99807614
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -1438,6 +1439,8 @@ MonoBehaviour:
   soundRange: 25
   searchStateB: {fileID: 7243970930816846939}
   patrolStateB: {fileID: 8814463569151752898}
+  agentRunSpeed: 6
+  agentWalkSpeed: 3.5
 --- !u!82 &7572489314601440239
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1449,7 +1452,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: a29ff8821af813e4c93122b82bbf9997, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -1459,9 +1462,9 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 35
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -1470,22 +1473,58 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
+      value: 1.0014267
+      inSlope: -8.753499
+      outSlope: -8.753499
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.057468023
+      value: 0.7128233
+      inSlope: -3.3612828
+      outSlope: -3.3612828
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
+      time: 0.122254446
+      value: 0.5704403
+      inSlope: -1.6600839
+      outSlope: -1.6600839
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.44793224
+    - serializedVersion: 3
+      time: 0.2558602
+      value: 0.3703949
+      inSlope: -1.1596024
+      outSlope: -1.1596024
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.26689744
+    - serializedVersion: 3
+      time: 0.5020535
+      value: 0.21873409
+      inSlope: -0.34426847
+      outSlope: -0.34426847
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.16893089
+    - serializedVersion: 3
       time: 1
-      value: 0
+      value: 0.019326806
       inSlope: 0
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      inWeight: 0
+      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
@@ -1502,14 +1541,23 @@ AudioSource:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.24455023
-      value: 0.9899927
+      time: 0.062421322
+      value: 0.9939523
       inSlope: 0
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
+    - serializedVersion: 3
+      time: 0.21652612
+      value: 0.9939523
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
