@@ -26,6 +26,9 @@ public class SearchStateB : State
     
     [SerializeField] AudioSource growl;
 
+    private float agentWalkSpeed = 3.5f;
+    private float agentRunSpeed = 6.0f;
+
 
     void Awake()
     {
@@ -50,14 +53,13 @@ public class SearchStateB : State
             Debug.Log("SearchStateB: Player in sight");
             animator.SetBool("run", true);
             animator.SetBool("idle", false);
-            // set the speed of the agent to 6.0f
-            agent.speed = 6.0f;
+            agent.speed = agentRunSpeed;
             return chaseStateB;
         }
 
         animator.SetBool("run", false);
         animator.SetBool("idle", false);
-        agent.speed = 3.5f;
+        agent.speed = agentWalkSpeed;
 
         if (patrolStateB.mostRecentSound == null) {
             Debug.Log("SearchStateB: No sound heard");

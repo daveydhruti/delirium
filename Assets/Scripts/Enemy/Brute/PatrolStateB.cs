@@ -17,7 +17,8 @@ public class PatrolStateB : State
     public ChaseStateB chaseStateB;
 
     private GameObject player;
-    public float speed = 8.0f;
+    public float agentRunSpeed = 6.0f;
+    public float agentWalkSpeed = 3.5f;
 
     private float playerVicinity = 35.0f;
     private float soundRange = 10.0f;
@@ -122,13 +123,13 @@ public class PatrolStateB : State
             animator.SetBool("run", true);
             animator.SetBool("idle", false);
 
-            agent.speed = 6.0f;
+            agent.speed = agentRunSpeed;
             return chaseStateB;
         }
     
         animator.SetBool("run", false);
         animator.SetBool("idle", false);
-        agent.speed = 3.5f;
+        agent.speed = agentWalkSpeed;
 
         if (HeardSound()) {
             Debug.Log("Patrol: I hear a " + soundTypes + " sound");

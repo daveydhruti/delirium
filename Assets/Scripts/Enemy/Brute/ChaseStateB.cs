@@ -22,6 +22,9 @@ public class ChaseStateB : State
     public SearchStateB searchStateB;
     public PatrolStateB patrolStateB;
 
+    public float agentRunSpeed = 6.0f;
+    public float agentWalkSpeed = 3.5f;
+
      // sight 
     private float fieldOfViewAngle = 180f;
 
@@ -47,7 +50,7 @@ public class ChaseStateB : State
 
         animator.SetBool("idle", false);
         animator.SetBool("run", true);
-        agent.speed = 0f;
+        agent.speed = agentRunSpeed;
 
 
         if (HeardSound()) {
