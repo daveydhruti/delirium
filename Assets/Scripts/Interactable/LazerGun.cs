@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,6 +12,7 @@ public class LazerGun : PickUpItem
     [SerializeField] private float beamLength = 100f;
     [SerializeField] private ParticleSystem muzzleParticle;
     [SerializeField] private ParticleSystem hitParticle;
+    [SerializeField] private float dmg;
     private Vector3 previousHitPosition = Vector3.positiveInfinity; // Initialize to a position that's guaranteed to be different
 
     void Awake()
@@ -56,6 +58,13 @@ public class LazerGun : PickUpItem
         RaycastHit hit;
         if (Physics.Raycast(ray, out hit, beamLength))
         {
+            if (hit.collider.CompareTag("eyeGuy")){
+                eyeGuy eyeGuy = hit.collider.GetComponent<eyeGuy>();
+            if (eyeGuy != null){
+                // Debug.Log("EEYEGUYNONILL");
+                eyeGuy.takeDmg(dmg); 
+            }
+        }
             if (hitParticle && Vector3.Distance(previousHitPosition, hit.point) > 0.01f)
             {
                 hitParticle.transform.position = hit.point;
