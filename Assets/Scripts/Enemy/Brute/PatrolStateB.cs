@@ -19,18 +19,20 @@ public class PatrolStateB : State
     private GameObject player;
     public float speed = 8.0f;
 
-    private float playerVicinity = 10.0f;
-    private float maxDistance = 10.0f;
+    private float playerVicinity = 35.0f;
+    private float soundRange = 10.0f;
 
     // Sound 
     private List<Sound.SoundType> soundTypes = new List<Sound.SoundType> { Sound.SoundType.Test, Sound.SoundType.Breathing, Sound.SoundType.Throwable };
     public Sound mostRecentSound;
+    [SerializeField] AudioSource growl;
+
 
     // Waypoints 
     private List<Vector3> waypoints = new List<Vector3>();
 
     // Sight
-    public float fieldOfViewAngle = 90f; 
+    private float fieldOfViewAngle = 180f; 
 
 
 
@@ -92,7 +94,7 @@ public class PatrolStateB : State
 
             RaycastHit hit;
 
-            if (Physics.Raycast(transform.position, direction, out hit, maxDistance))
+            if (Physics.Raycast(transform.position, direction, out hit, soundRange))
             {
                 if (hit.collider.gameObject.CompareTag("Player"))
                 {
@@ -103,25 +105,38 @@ public class PatrolStateB : State
         return false;
     }
 
-
-
-
     public override State RunCurrentState() {
         Debug.Log("Patrol State");
-        
+        if (!growl.isPlaying)
+        {
+            float distance = Vector3.Distance(capsule.transform.position, player.transform.position); 
+            float volume = 1f - Mathf.Clamp01(distance / soundRange); 
+            growl.volume = volume;
+            growl.Play();
+        }
+
         UpdatePatrolWaypoints();
 
         if (IsPlayerInSight()) {
             Debug.Log("Patrol: I see you!");
+            animator.SetBool("run", true);
+            animator.SetBool("idle", false);
+
+            agent.speed = 6.0f;
             return chaseStateB;
         }
     
+        animator.SetBool("run", false);
+        animator.SetBool("idle", false);
+        agent.speed = 3.5f;
+
         if (HeardSound()) {
             Debug.Log("Patrol: I hear a " + soundTypes + " sound");
             return searchStateB;
         }
         
         if (!IsInPlayerVicinity() || HasReachedDestination()) {
+            animator.SetBool("idle", true);
             agent.SetDestination(GetRandomWaypoint()); // Get new waypoint 
         }
 
