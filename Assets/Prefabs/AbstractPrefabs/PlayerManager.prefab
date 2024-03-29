@@ -50,6 +50,7 @@ GameObject:
   - component: {fileID: 779488171419591457}
   - component: {fileID: 3270180707756774000}
   - component: {fileID: 5112207488668382023}
+  - component: {fileID: 714394201408361135}
   - component: {fileID: 2536836330525042737}
   - component: {fileID: 1723851865719172140}
   - component: {fileID: 6643920627881433978}
@@ -344,6 +345,21 @@ MonoBehaviour:
   walkFootstepCooldown: 0.5
   sprintingFootstepCooldown: 0.3
   breathingsource: {fileID: 6643920627881433978}
+--- !u!114 &714394201408361135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3569693755801828657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f5b8444472893049b6e8fd1861f10df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sanity: 100
+  decayRate: 1
+  sanitySliderUI: {fileID: 0}
 --- !u!114 &2536836330525042737
 MonoBehaviour:
   m_ObjectHideFlags: 0

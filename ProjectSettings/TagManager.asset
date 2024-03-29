@@ -9,6 +9,8 @@ TagManager:
   - Hands
   - MiniMapUI
   - Lazer
+  - Emitter
+  - Rod
   layers:
   - Default
   - TransparentFX
@@ -30,7 +32,7 @@ TagManager:
   - 
   - 
   - 
-  - 
+  - grid
   - 
   - 
   - 

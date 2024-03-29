@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.PlasticSCM.Editor.WebApi;
 using UnityEngine;
 
 public class PlayerInventory : MonoBehaviour{
@@ -11,6 +12,7 @@ public class PlayerInventory : MonoBehaviour{
 
 
     public void PickupItem(PickUpItem item){
+        item.Interactable();
         if (currentItem != null){
             if(anim.isHoldingLazer()){
                 anim.setHoldingLazer(false);
@@ -35,6 +37,9 @@ public class PlayerInventory : MonoBehaviour{
         }
         if (currentItem.GetComponent<Collider>()){
             currentItem.GetComponent<Collider>().enabled = false;
+        }
+        if(currentItem.GetComponent<MeshCollider>()){
+            currentItem.GetComponent<MeshCollider>().enabled = false;
         }
     }
 
@@ -68,7 +73,13 @@ public class PlayerInventory : MonoBehaviour{
             if (currentItem.GetComponent<Collider>()){
                 currentItem.GetComponent<Collider>().enabled = true;
             }
+            if(currentItem.GetComponent<MeshCollider>()){
+                currentItem.GetComponent<MeshCollider>().enabled = true;
+            }
             currentItem.gameObject.SetActive(true);
+            if(currentItem.originalScale != null){
+                currentItem.transform.localScale = currentItem.originalScale;
+            }
             currentItem.transform.position = dropPoint.gameObject.transform.position+ dropPoint.gameObject.transform.forward;
             currentItem = null;
             anim.setHoldingLazer(false);

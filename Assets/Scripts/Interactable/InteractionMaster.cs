@@ -20,6 +20,5 @@ public abstract class InteractionMaster : MonoBehaviour{
 
     protected virtual void OnPickup(){
         gameObject.SetActive(false);
-        Debug.Log("Picked up: " + gameObject.name);
     }
 }

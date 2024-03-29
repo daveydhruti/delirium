@@ -26,7 +26,8 @@ Material:
     serializedVersion: 3
     m_TexEnvs: []
     m_Ints: []
-    m_Floats: []
+    m_Floats:
+    - _WorkflowMode: 1
     m_Colors:
     - _EmissionColor: {r: 0.94012994, g: 0.044299312, b: 0, a: 1}
   m_BuildTextureStacks: []
