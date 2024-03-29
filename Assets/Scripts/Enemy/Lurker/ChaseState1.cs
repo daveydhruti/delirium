@@ -31,13 +31,19 @@ public class ChaseState1 : State
         Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
         RaycastHit hit;
         bool isHit = Physics.Raycast(ray, out hit, 500f, LayerMask.GetMask("Lurker"));
-        if (isHit)
+        if (distanceToPlayer <= agent.stoppingDistance)
+        {
+            animator.CrossFade("death",0.28f);
+            // agent.isStopped = true;
+            return this;
+        }
+        else if (isHit)
         {
             animator.SetBool("idle", true);
             agent.isStopped = true;
             return idleState;
         }
-        else if(distanceToPlayer >= chaseRange)
+        else if (distanceToPlayer >= chaseRange)
         {
             animator.SetBool("idle", false);
             return FollowState1;
@@ -45,7 +51,8 @@ public class ChaseState1 : State
         else
         {
             animator.SetBool("idle", false);
-            if(!licking.isPlaying){
+            if (!licking.isPlaying)
+            {
                 licking.Play();
             }
             agent.SetDestination(player.position);

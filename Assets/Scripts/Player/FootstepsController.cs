@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using SoundNS;
 
 [System.Serializable]
 public class FootstepData{
@@ -21,6 +22,8 @@ public class FootstepsController : MonoBehaviour{
     private Coroutine fadeOutCoroutine;
     [SerializeField] private AudioSource breathingsource;
     private int lastPlayed = 999;
+    private float soundRange = 25f;
+
 
     private void Awake(){
         inputManager = GetComponent<InputManager>();
@@ -39,6 +42,8 @@ public class FootstepsController : MonoBehaviour{
     void HandleBreathingSound() {
         if (inputManager.isSprint() && characterController.isGrounded && !breathingsource.isPlaying) {
             breathingsource.Play();
+            var sound = new Sound(transform.position, soundRange, Sound.SoundType.Breathing);
+            Sounds.MakeSound(sound);
         } else if ((!inputManager.isSprint() || !characterController.isGrounded) && breathingsource.isPlaying) {
             breathingsource.Stop();
         }
