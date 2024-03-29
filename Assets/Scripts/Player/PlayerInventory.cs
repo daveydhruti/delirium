@@ -77,7 +77,7 @@ public class PlayerInventory : MonoBehaviour{
                 currentItem.GetComponent<MeshCollider>().enabled = true;
             }
             currentItem.gameObject.SetActive(true);
-            if(currentItem.originalScale != null){
+            if(currentItem.originalScale != Vector3.zero){
                 currentItem.transform.localScale = currentItem.originalScale;
             }
             currentItem.transform.position = dropPoint.gameObject.transform.position+ dropPoint.gameObject.transform.forward;

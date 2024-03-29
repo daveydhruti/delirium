@@ -4103,7 +4103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ad2385a9a8601a45aa51c015103f989, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1761489989 stripped
+--- !u!114 &1761489992 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8869615948908473302, guid: d46004b1f4c6e424db1da2ab939fad7e, type: 3}
   m_PrefabInstance: {fileID: 3197312082464404873}
@@ -5015,7 +5015,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2021190034}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< HEAD
 --- !u!1001 &2868395779334540123
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5073,8 +5072,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 00e0b8b48a3da4d4f8efcfc1b6e0e8a7, type: 3}
-=======
->>>>>>> a86a97ed1892cc740c68ec35e7b7e304453384e4
 --- !u!1001 &3197312082464404873
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5411,6 +5408,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1734463060}
     - target: {fileID: 1723851865719172140, guid: 83fba5e20c47a554aa63a7ab3e7955bc, type: 3}
+      propertyPath: anim
+      value: 
+      objectReference: {fileID: 1761489992}
+    - target: {fileID: 1723851865719172140, guid: 83fba5e20c47a554aa63a7ab3e7955bc, type: 3}
       propertyPath: dropPoint
       value: 
       objectReference: {fileID: 1538484571}
@@ -5477,11 +5478,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4996274176333760104, guid: 14c5a2ff42b49c5408350dc8536171eb, type: 3}
       propertyPath: m_LocalPosition.x
-<<<<<<< HEAD
       value: 10.37
-=======
-      value: 0
->>>>>>> a86a97ed1892cc740c68ec35e7b7e304453384e4
       objectReference: {fileID: 0}
     - target: {fileID: 4996274176333760104, guid: 14c5a2ff42b49c5408350dc8536171eb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -5675,8 +5672,5 @@ SceneRoots:
   - {fileID: 1826374771}
   - {fileID: 8159912777694090269}
   - {fileID: 5571429059342735944}
-<<<<<<< HEAD
   - {fileID: 2868395779334540123}
   - {fileID: 7426741278737177939}
-=======
->>>>>>> a86a97ed1892cc740c68ec35e7b7e304453384e4
