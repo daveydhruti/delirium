@@ -1095,6 +1095,12 @@ PlayableDirector:
     value: {fileID: 0}
   - key: {fileID: 5673151542517297825, guid: 44e456676418cc44aa32de3ba77da4e7, type: 2}
     value: {fileID: 74119537}
+  - key: {fileID: -5192476563185929196, guid: 44e456676418cc44aa32de3ba77da4e7, type: 2}
+    value: {fileID: 0}
+  - key: {fileID: -922161068623277133, guid: 44e456676418cc44aa32de3ba77da4e7, type: 2}
+    value: {fileID: 0}
+  - key: {fileID: 9166254757183084421, guid: 44e456676418cc44aa32de3ba77da4e7, type: 2}
+    value: {fileID: 1681515674}
   m_ExposedReferences:
     m_References: []
 --- !u!114 &831633391 stripped
@@ -2934,6 +2940,50 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &1681515674
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1681515676}
+  - component: {fileID: 1681515677}
+  m_Layer: 0
+  m_Name: NextSceneLoader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1681515676
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681515674}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -20.912039, y: 9.317383, z: -16.581701}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1681515677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681515674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4642168d054cd1746838744a1247620d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1772823076
 GameObject:
   m_ObjectHideFlags: 0
@@ -3059,3 +3109,4 @@ SceneRoots:
   - {fileID: 377220722}
   - {fileID: 18925682}
   - {fileID: 1215332060}
+  - {fileID: 1681515676}
