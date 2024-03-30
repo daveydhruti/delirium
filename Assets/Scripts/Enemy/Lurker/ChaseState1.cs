@@ -6,14 +6,14 @@ using Cinemachine;
 
 public class ChaseState1 : State
 {
-    public Transform player;
+    private Transform player;
     public IdleState1 idleState;
     public NavMeshAgent agent;
     public GameObject capsule;
     public FollowState1 FollowState1;
     private float chaseRange = 15.0f;
-    [SerializeField] Animator animator;
-    [SerializeField] AudioSource licking;
+    private Animator animator;
+    private AudioSource licking;
 
     // death camera
     public CinemachineVirtualCamera deathCamera;
@@ -23,6 +23,7 @@ public class ChaseState1 : State
     void Awake()
     {
         agent = GetComponentInParent<NavMeshAgent>();
+        player = GameObject.FindGameObjectWithTag("Player").transform;
         animator = capsule.GetComponent<Animator>();
         licking = capsule.GetComponent<AudioSource>();
     }
@@ -37,7 +38,7 @@ public class ChaseState1 : State
         Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
         RaycastHit hit;
         bool isHit = Physics.Raycast(ray, out hit, 500f, LayerMask.GetMask("Lurker"));
-        if (distanceToPlayer <= agent.stoppingDistance + 1f)
+        if (distanceToPlayer <= 1.5f)
         {
             animator.SetTrigger("death");
             agent.isStopped = true;
@@ -80,3 +81,9 @@ public class ChaseState1 : State
         mainCamera.Priority = 11;
     }
 }
+
+/*
+    fix lurker sfae room
+    death cam  
+    
+*/
