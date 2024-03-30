@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using Cinemachine;
 
 public class ChaseState1 : State
 {
@@ -13,6 +14,11 @@ public class ChaseState1 : State
     private float chaseRange = 15.0f;
     [SerializeField] Animator animator;
     [SerializeField] AudioSource licking;
+
+    // death camera
+    public CinemachineVirtualCamera deathCamera;
+    public CinemachineVirtualCamera mainCamera;
+
 
     void Awake()
     {
@@ -31,10 +37,12 @@ public class ChaseState1 : State
         Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
         RaycastHit hit;
         bool isHit = Physics.Raycast(ray, out hit, 500f, LayerMask.GetMask("Lurker"));
-        if (distanceToPlayer <= agent.stoppingDistance)
+        if (distanceToPlayer <= agent.stoppingDistance + 1f)
         {
-            animator.CrossFade("death",0.28f);
-            // agent.isStopped = true;
+            animator.SetTrigger("death");
+            agent.isStopped = true;
+            Debug.Log("Player is dead");
+            SwitchToDeathCamera();
             return this;
         }
         else if (isHit)
@@ -58,5 +66,17 @@ public class ChaseState1 : State
             agent.SetDestination(player.position);
             return this;
         }
+    }
+
+    public void SwitchToDeathCamera()
+    {
+        deathCamera.Priority = 11;
+        mainCamera.Priority = 10;
+    }
+
+    public void SwitchToMainCamera()
+    {
+        deathCamera.Priority = 10;
+        mainCamera.Priority = 11;
     }
 }

@@ -45,6 +45,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25d4b56a4393a9c4a97f94d3a76f2b7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  capsule: {fileID: 0}
+  animator: {fileID: 0}
+  agent: {fileID: 0}
   searchStateB: {fileID: 7243970930816846939}
   chaseStateB: {fileID: 3689716999946614869}
   agentRunSpeed: 6
@@ -282,7 +285,7 @@ Transform:
   m_GameObject: {fileID: 1455408545525558049}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -45.8, y: 0.73, z: -21.6}
+  m_LocalPosition: {x: -46.72, y: 0.73, z: -21.26}
   m_LocalScale: {x: 1.75, y: 1.75, z: 1.75}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -694,6 +697,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e75f149baba9819478f77939dbc8459a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animator: {fileID: 0}
+  agent: {fileID: 0}
   capsule: {fileID: 1455408545525558049}
   chaseStateB: {fileID: 3689716999946614869}
   patrolStateB: {fileID: 8814463569151752898}
@@ -1435,12 +1440,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   capsule: {fileID: 1455408545525558049}
+  animator: {fileID: 0}
+  agent: {fileID: 0}
   source: {fileID: 1241119464559901361}
   soundRange: 25
   searchStateB: {fileID: 7243970930816846939}
   patrolStateB: {fileID: 8814463569151752898}
   agentRunSpeed: 6
   agentWalkSpeed: 3.5
+  deathCamera: {fileID: 0}
+  mainCamera: {fileID: 0}
 --- !u!82 &7572489314601440239
 AudioSource:
   m_ObjectHideFlags: 0
