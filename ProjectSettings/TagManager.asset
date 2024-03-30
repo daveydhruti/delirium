@@ -14,6 +14,7 @@ TagManager:
   - Waypoint
   - Bullet
   - eyeGuy
+  - Core
   layers:
   - Default
   - TransparentFX

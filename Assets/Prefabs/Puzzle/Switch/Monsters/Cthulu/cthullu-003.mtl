@@ -1,0 +1,22 @@
+# MTL
+
+newmtl teeth_mtl
+	map_Kd cthullu-003_teeth.tga
+
+
+newmtl een_mtl
+	map_Kd cthullu-003_een.tga
+
+
+newmtl blackout_mtl
+	map_Kd cthullu-003_blackout.tga
+
+
+newmtl main_mtl
+	map_Kd cthullu-003_main.tga
+
+
+newmtl gums_mtl
+	map_Kd cthullu-003_gums.tga
+
+
