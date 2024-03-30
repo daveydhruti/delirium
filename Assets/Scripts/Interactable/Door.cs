@@ -13,7 +13,6 @@ public class Door : InteractionMaster{
         animator = GetComponent<Animator>();
     }
     protected override void Interact(){
-        Debug.Log("heree");
         open = !open;
         animator.SetBool("isOpen",open);
 
