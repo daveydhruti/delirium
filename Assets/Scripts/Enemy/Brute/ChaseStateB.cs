@@ -15,7 +15,6 @@ public class ChaseStateB : State
     [SerializeField] private AudioSource source = null;
     [SerializeField] private float soundRange = 25f;
 
-    private bool played = false;
     private GameObject player;
     
     private bool gameOver = false;
@@ -34,6 +33,9 @@ public class ChaseStateB : State
     public CinemachineVirtualCamera deathCamera;
     public CinemachineVirtualCamera mainCamera;
 
+    // sound 
+    private bool isGrowl = false;
+    [SerializeField] private AudioSource deathRoar;
     void Awake()
     {
         player = GameObject.Find("Player");
@@ -53,6 +55,7 @@ public class ChaseStateB : State
             // stop the enemy from moving
             agent.isStopped = true;
             this.exitGame = true;
+            deathRoar.Play();
             return this;
         }
 
@@ -67,13 +70,16 @@ public class ChaseStateB : State
         }
 
 
-        if (!source.isPlaying && !played) {
+        if (!source.isPlaying && !isGrowl) {
             // distance between player and enemy
+            isGrowl = true;
             float distance = Vector3.Distance(capsule.transform.position, player.transform.position); 
             float volume = 1f - Mathf.Clamp01(distance / soundRange); // Adjust volume based on distance
             source.volume = volume;
-
             source.Play();
+            StartCoroutine(WaitForGrowl());
+        } else {
+
         }
 
         // while the player is in sight, chase the player
@@ -155,4 +161,8 @@ public class ChaseStateB : State
         mainCamera.Priority = 11;
     }
 
+    IEnumerator WaitForGrowl() {
+        yield return new WaitForSeconds(5);
+        isGrowl = false;
+    }
 }

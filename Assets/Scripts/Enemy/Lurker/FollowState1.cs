@@ -7,19 +7,16 @@ public class FollowState1 : State
 {
     public Transform player;
     public Transform capsule;
-    public NavMeshAgent agent;
+    [SerializeField] private NavMeshAgent agent;
+    [SerializeField] private Animator animator;
+    
     public ChaseState1 chaseState;
     private float chaseRange = 15.0f;
     private float maxHearingDistance = 20.0f;
-    [SerializeField] AudioSource licking;
 
-    [SerializeField] Animator animator;
 
     void Awake()
     {
-        agent = GetComponentInParent<NavMeshAgent>();
-        animator = capsule.GetComponent<Animator>();
-        licking = capsule.GetComponent<AudioSource>();
         this.chaseState.SwitchToMainCamera();
     }
     public override State RunCurrentState()
@@ -28,7 +25,6 @@ public class FollowState1 : State
         Debug.Log("Distance to player: " + distanceToPlayer);
 
         float volume = Mathf.Clamp01(1 - (distanceToPlayer / maxHearingDistance));
-        licking.volume = volume;
 
         if (distanceToPlayer < chaseRange)
         {
