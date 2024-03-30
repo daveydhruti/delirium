@@ -744,7 +744,7 @@ Transform:
   m_GameObject: {fileID: 3690954293832478236}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -22.87, y: 0, z: -31.06}
+  m_LocalPosition: {x: -4.155, y: 0.57, z: -56.319935}
   m_LocalScale: {x: 0.26, y: 0.26, z: 0.26}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -790,6 +790,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentState: {fileID: 645004973163189119}
+  gameOver: 0
+  isPlayerInSafeRoom: 0
+  capsule: {fileID: 3690954293832478236}
+  agent: {fileID: 4003976375504958840}
 --- !u!195 &4003976375504958840
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1120,13 +1124,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7d5f8beeaffa4e8eb0d534ba19a5b04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 0}
   idleState: {fileID: 4543265118402524508}
-  agent: {fileID: 0}
+  agent: {fileID: 4003976375504958840}
   capsule: {fileID: 3690954293832478236}
-  FollowState1: {fileID: 0}
-  animator: {fileID: 0}
-  licking: {fileID: 0}
+  FollowState1: {fileID: 645004973163189119}
   deathCamera: {fileID: 4190878350625674668}
   mainCamera: {fileID: 0}
 --- !u!1 &4190824673034035928
@@ -1173,7 +1174,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b90fbe5434b1a488c91b3bf9f335db9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 0}
   capsule: {fileID: 4067656407219319974}
   agent: {fileID: 4003976375504958840}
   animator: {fileID: 7967742024123936476}
@@ -1287,10 +1287,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   chaseState: {fileID: 2436797568841197091}
-  player: {fileID: 0}
   capsule: {fileID: 3690954293832478236}
-  FollowState1: {fileID: 0}
-  licking: {fileID: 0}
+  FollowState1: {fileID: 645004973163189119}
 --- !u!1 &4908932469912841745
 GameObject:
   m_ObjectHideFlags: 0

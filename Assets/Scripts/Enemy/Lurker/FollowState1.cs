@@ -5,7 +5,7 @@ using UnityEngine.AI;
 
 public class FollowState1 : State
 {
-    public Transform player;
+    private Transform player;
     public Transform capsule;
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private Animator animator;
@@ -17,8 +17,10 @@ public class FollowState1 : State
 
     void Awake()
     {
+        player = GameObject.FindGameObjectWithTag("Player").transform;
         this.chaseState.SwitchToMainCamera();
     }
+
     public override State RunCurrentState()
     {
         float distanceToPlayer = Vector3.Distance(capsule.transform.position, player.position);
@@ -28,10 +30,12 @@ public class FollowState1 : State
 
         if (distanceToPlayer < chaseRange)
         {
+            Debug.Log("Follow: going to Chase state");
             return chaseState;
         }
-        else{
-            agent.speed =0.3f;
+        else {
+            Debug.Log("Follow: looking for");
+            agent.speed = 3.5f;
             agent.SetDestination(player.position);
             return this;
         }

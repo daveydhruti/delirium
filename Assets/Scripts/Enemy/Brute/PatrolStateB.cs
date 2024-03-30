@@ -34,8 +34,6 @@ public class PatrolStateB : State
     // Sight
     private float fieldOfViewAngle = 180f; 
 
-
-
     private Vector3 GetRandomWaypoint() => waypoints[Random.Range(0, waypoints.Count)];
     
     private bool IsInPlayerVicinity() => Vector3.Distance(agent.destination, player.transform.position) < playerVicinity;
@@ -106,6 +104,7 @@ public class PatrolStateB : State
 
     public override State RunCurrentState() {
         Debug.Log("Patrol State");
+        // sound 
         if (!growl.isPlaying)
         {
             float distance = Vector3.Distance(capsule.transform.position, player.transform.position); 
