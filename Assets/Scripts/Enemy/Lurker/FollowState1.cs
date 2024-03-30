@@ -20,6 +20,7 @@ public class FollowState1 : State
         agent = GetComponentInParent<NavMeshAgent>();
         animator = capsule.GetComponent<Animator>();
         licking = capsule.GetComponent<AudioSource>();
+        this.chaseState.SwitchToMainCamera();
     }
     public override State RunCurrentState()
     {
