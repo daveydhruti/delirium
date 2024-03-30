@@ -10,19 +10,16 @@ public class NextSceneLoader : MonoBehaviour
     [SerializeField] private GameObject mainMenu;
 
     void OnEnable() {
-        Debug.Log("OnEnable called");
         LoadLevelBtn("SpaceMap");
     }
 
     public void LoadLevelBtn(string levelToLoad) {
-        Debug.Log("LoadLevelBtn called");        
         mainMenu.SetActive(false);
         loadingScreen.SetActive(true);
 
         StartCoroutine(LoadLevelAsync(levelToLoad));
     }
 
-    
     IEnumerator LoadLevelAsync(string levelToLoad) {
         AsyncOperation loadOperation = SceneManager.LoadSceneAsync(levelToLoad);
         while (!loadOperation.isDone) {

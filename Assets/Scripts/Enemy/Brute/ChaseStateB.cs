@@ -2,22 +2,23 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using Cinemachine;
 using SoundNS;
 
 public class ChaseStateB : State
 {
 
-    public GameObject capsule;
-    private Animator animator;
-    private NavMeshAgent agent;
+    [SerializeField] private GameObject capsule;
+    [SerializeField] private Animator animator;
+    [SerializeField] private NavMeshAgent agent;
 
     [SerializeField] private AudioSource source = null;
     [SerializeField] private float soundRange = 25f;
 
-    private bool played = false;
     private GameObject player;
     
     private bool gameOver = false;
+    private bool exitGame = false;
 
     public SearchStateB searchStateB;
     public PatrolStateB patrolStateB;
@@ -27,23 +28,34 @@ public class ChaseStateB : State
 
      // sight 
     private float fieldOfViewAngle = 180f;
+    
+    // death camera
+    public CinemachineVirtualCamera deathCamera;
+    public CinemachineVirtualCamera mainCamera;
 
+    // sound 
+    private bool isGrowl = false;
+    [SerializeField] private AudioSource deathRoar;
     void Awake()
     {
-        animator = GetComponentInParent<Animator>();
-        agent = GetComponentInParent<NavMeshAgent>();
         player = GameObject.Find("Player");
     }
 
     public override State RunCurrentState() {
         Debug.Log("Chase State");
 
-        if (gameOver) {
+        if (this.exitGame)
+            return this;
+
+        if (gameOver && !this.exitGame) {
             Debug.Log("ChaseStateB: Game over");
-            // stop the enemy from moving
-            animator.SetBool("idle", true);
+            animator.SetTrigger("dead");
+            this.SwitchToDeathCamera();
             agent.speed = 0f;
+            // stop the enemy from moving
             agent.isStopped = true;
+            this.exitGame = true;
+            deathRoar.Play();
             return this;
         }
 
@@ -58,13 +70,16 @@ public class ChaseStateB : State
         }
 
 
-        if (!source.isPlaying && !played) {
+        if (!source.isPlaying && !isGrowl) {
             // distance between player and enemy
+            isGrowl = true;
             float distance = Vector3.Distance(capsule.transform.position, player.transform.position); 
             float volume = 1f - Mathf.Clamp01(distance / soundRange); // Adjust volume based on distance
             source.volume = volume;
-
             source.Play();
+            StartCoroutine(WaitForGrowl());
+        } else {
+
         }
 
         // while the player is in sight, chase the player
@@ -72,18 +87,16 @@ public class ChaseStateB : State
             // Print the distance between the player and the enemy
             Debug.Log(Vector3.Distance(capsule.transform.position, player.transform.position));
 
-
             agent.destination = player.transform.position;
-            // animator.SetBool("idle", false);
-            // animator.SetBool("Run", true);
 
             // check if enemy has reached player
             if (Vector3.Distance(capsule.transform.position, player.transform.position) < 2.0f) {
+                // look at player when caught
                 Debug.Log("ChaseStateB: Caught player");
                 gameOver = true;
+                // switchToDeathCamera();
                 return this;
             }
-
 
             Debug.Log("ChaseStateB: Player in sight");
             return this;
@@ -99,9 +112,7 @@ public class ChaseStateB : State
         }
 
         Debug.Log("ChaseStateB: Lost player, going back to patrol");
-            // if the player is not in sight and the enemy did not hear a sound, go back to patrolling
-            // animator.SetBool("idle", true);
-            // animator.SetBool("Run", false);
+        // if the player is not in sight and the enemy did not hear a sound, go back to patrolling
         return patrolStateB;
     }
 
@@ -140,11 +151,18 @@ public class ChaseStateB : State
         return false;
     }
 
-    IEnumerator ForgetSoundAfter5Seconds (float delay)
-    {
-        yield return new WaitForSeconds(delay);
-        patrolStateB.mostRecentSound = null;
-        Debug.Log("Sound forgotten after 5 seconds");
+    public void SwitchToDeathCamera() {
+        deathCamera.Priority = 11;
+        mainCamera.Priority = 10;
     }
 
+    public void SwitchToMainCamera() {
+        deathCamera.Priority = 10;
+        mainCamera.Priority = 11;
+    }
+
+    IEnumerator WaitForGrowl() {
+        yield return new WaitForSeconds(5);
+        isGrowl = false;
+    }
 }

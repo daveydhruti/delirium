@@ -7,14 +7,15 @@ using SoundNS;
 
 public class SearchStateB : State
 {
-    private Animator animator;
-    private NavMeshAgent agent;
-    public GameObject capsule;
+    [SerializeField] private Animator animator;
+    [SerializeField] private NavMeshAgent agent;
+    [SerializeField] private GameObject capsule;
 
     private GameObject player;
 
     public ChaseStateB chaseStateB;
     public PatrolStateB patrolStateB;
+
 
     // sight 
     private float fieldOfViewAngle = 180f;
@@ -32,8 +33,6 @@ public class SearchStateB : State
 
     void Awake()
     {
-        agent = GetComponentInParent<UnityEngine.AI.NavMeshAgent>();
-        animator = GetComponentInParent<Animator>();
         player = GameObject.Find("Player");
         // capsule is the parent of the enemy
 

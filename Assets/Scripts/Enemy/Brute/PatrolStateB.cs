@@ -7,10 +7,9 @@ using SoundNS;
 
 public class PatrolStateB : State
 {
-
-    private Animator animator;
-    private NavMeshAgent agent;
-    private GameObject capsule;
+    [SerializeField] private GameObject capsule;
+    [SerializeField] private Animator animator;
+    [SerializeField] private NavMeshAgent agent;
     
     // States 
     public SearchStateB searchStateB;
@@ -35,8 +34,6 @@ public class PatrolStateB : State
     // Sight
     private float fieldOfViewAngle = 180f; 
 
-
-
     private Vector3 GetRandomWaypoint() => waypoints[Random.Range(0, waypoints.Count)];
     
     private bool IsInPlayerVicinity() => Vector3.Distance(agent.destination, player.transform.position) < playerVicinity;
@@ -46,9 +43,8 @@ public class PatrolStateB : State
 
     void Awake() {
         capsule = transform.parent.parent.gameObject;
-        animator = GetComponentInParent<Animator>();
-        agent = GetComponentInParent<NavMeshAgent>();
         player = GameObject.Find("Player");
+        chaseStateB.SwitchToMainCamera();
     }
 
     /*
@@ -108,6 +104,7 @@ public class PatrolStateB : State
 
     public override State RunCurrentState() {
         Debug.Log("Patrol State");
+        // sound 
         if (!growl.isPlaying)
         {
             float distance = Vector3.Distance(capsule.transform.position, player.transform.position); 
@@ -144,35 +141,3 @@ public class PatrolStateB : State
         return this;
     }
 }
-
-/* Notes: 
-    Step 1:
-    Getting in the player's vicinity and pashould be within playerVicinity)
-    Keep an array of waypoints, update if it goes out of vicinity and add new waypoints 
-
-    Idea 2: trolling 
-
-    Idea 1: 
-    Find nearest waypoints to the player. (Waypoints 
-    Use SetDestination to get close to the player. 
-    Patrol to random locations within vicinity, or random directions 
-
-    Step 2: 
-    Patrolling, but listening for sound as well 
-
-    if sound is heard: or if player is too close: 
-        investigate (search state)
-    else 
-        keep patrolling 
-
-    What does each state mean?
-    - Patrol: Stay in player's vicinity, and go to random spots here (waypoints better) if sound is heard, switch to search 
-    - Search: If sound is heard, then go towards sound, if player is in sight, then chase,
-                if player is not in sight and nothing is sound inspected area, 
-                patrol
-    - Chase: If sound was heard and player is sight, chase
-            If player is out of sight, search 
-
-    do not use player location for finding the player. 
-
- */

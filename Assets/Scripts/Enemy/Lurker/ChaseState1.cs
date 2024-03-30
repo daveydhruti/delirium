@@ -2,21 +2,28 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using Cinemachine;
 
 public class ChaseState1 : State
 {
-    public Transform player;
+    private Transform player;
     public IdleState1 idleState;
     public NavMeshAgent agent;
     public GameObject capsule;
     public FollowState1 FollowState1;
     private float chaseRange = 15.0f;
-    [SerializeField] Animator animator;
-    [SerializeField] AudioSource licking;
+    private Animator animator;
+    private AudioSource licking;
+
+    // death camera
+    public CinemachineVirtualCamera deathCamera;
+    public CinemachineVirtualCamera mainCamera;
+
 
     void Awake()
     {
         agent = GetComponentInParent<NavMeshAgent>();
+        player = GameObject.FindGameObjectWithTag("Player").transform;
         animator = capsule.GetComponent<Animator>();
         licking = capsule.GetComponent<AudioSource>();
     }
@@ -31,10 +38,12 @@ public class ChaseState1 : State
         Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
         RaycastHit hit;
         bool isHit = Physics.Raycast(ray, out hit, 500f, LayerMask.GetMask("Lurker"));
-        if (distanceToPlayer <= agent.stoppingDistance)
+        if (distanceToPlayer <= 1.5f)
         {
-            animator.CrossFade("death",0.28f);
-            // agent.isStopped = true;
+            animator.SetTrigger("death");
+            agent.isStopped = true;
+            Debug.Log("Player is dead");
+            SwitchToDeathCamera();
             return this;
         }
         else if (isHit)
@@ -59,4 +68,22 @@ public class ChaseState1 : State
             return this;
         }
     }
+
+    public void SwitchToDeathCamera()
+    {
+        deathCamera.Priority = 11;
+        mainCamera.Priority = 10;
+    }
+
+    public void SwitchToMainCamera()
+    {
+        deathCamera.Priority = 10;
+        mainCamera.Priority = 11;
+    }
 }
+
+/*
+    fix lurker sfae room
+    death cam  
+    
+*/

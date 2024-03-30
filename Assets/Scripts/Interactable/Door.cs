@@ -13,6 +13,10 @@ public class Door : InteractionMaster{
         animator = GetComponent<Animator>();
     }
     protected override void Interact(){
+        // get the message in the InteractionMaster class
+        message = "F to " + (open ? "Open" : "Close");
+        
+        Debug.Log("heree");
         open = !open;
         animator.SetBool("isOpen",open);
 
