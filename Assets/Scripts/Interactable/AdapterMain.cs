@@ -3,16 +3,20 @@ using UnityEditorInternal;
 using UnityEngine;
 using System;
 
-public class AdapterMain : MonoBehaviour, InterfacePuzzle
+public class AdapterMain : MonoBehaviour
 {
     public Receiver[] receivers;
     public event Action OnPuzzleCompleted;
     [SerializeField] private LockerController lockerController;
+    [SerializeField] bool hacks = false;
+    private bool isComplete = false;
     void Update()
     {
-        if (AreAllReceiversActivated())
+        if ((AreAllReceiversActivated() && !isComplete) ||( hacks && !isComplete))
         {
+            isComplete = true;
             lockerController.OpenLocker();
+
             OnPuzzleCompleted?.Invoke();
         }
     }
