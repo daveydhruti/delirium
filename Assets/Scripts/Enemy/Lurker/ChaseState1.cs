@@ -14,11 +14,14 @@ public class ChaseState1 : State
     private float chaseRange = 10.0f;
     private Animator animator;
     private AudioSource licking;
-    private bool random = false;
+    private bool exitGame = false;
 
     // death camera
     public CinemachineVirtualCamera deathCamera;
-    public CinemachineVirtualCamera mainCamera;
+
+    private GameManager gameManager;
+
+    private CameraShake cameraShake;
 
 
     void Awake()
@@ -27,14 +30,28 @@ public class ChaseState1 : State
         player = GameObject.FindGameObjectWithTag("Player").transform;
         animator = capsule.GetComponent<Animator>();
         licking = capsule.GetComponent<AudioSource>();
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        cameraShake = deathCamera.GetComponent<CameraShake>();     
+    }
+
+    private void StartDeathAnimation()
+    {
+        animator.SetBool("death", true);
+        SwitchToDeathCamera();
+    }
+
+    private void StopAgent()
+    {
+        agent.speed = 0f;
+        agent.isStopped = true;
+        animator.SetBool("idle", true);
     }
 
     public override State RunCurrentState()
     {
-        if (random)
-        {
+        if (exitGame)
             return this;
-        }
+        
         float distanceToPlayer = Vector3.Distance(capsule.transform.position, player.position);
         Vector3 lookDirection = new Vector3(player.position.x, capsule.transform.position.y, player.position.z);
         capsule.transform.LookAt(lookDirection);
@@ -45,11 +62,15 @@ public class ChaseState1 : State
         bool isHit = Physics.Raycast(ray, out hit, 500f, LayerMask.GetMask("Lurker"));
         if (distanceToPlayer <= 3f)
         {
-            animator.SetBool("death", true);
-            agent.isStopped = true;
+            StopAgent();
+            
+            StartDeathAnimation();
             Debug.Log("Player is dead");
-            SwitchToDeathCamera();
-            random = true;
+            
+            exitGame = true;
+
+            player.GetComponent<PlayerController>().enabled = false;
+            gameManager.GameOver();
             return this;
         }
         else if (isHit)
@@ -78,13 +99,19 @@ public class ChaseState1 : State
     public void SwitchToDeathCamera()
     {
         deathCamera.Priority = 11;
-        mainCamera.Priority = 10;
+        StartCoroutine(TurnOffShake());
+
     }
 
     public void SwitchToMainCamera()
     {
-        deathCamera.Priority = 10;
-        mainCamera.Priority = 11;
+        deathCamera.Priority = 9;
+    }
+    
+    IEnumerator TurnOffShake() {
+        cameraShake.shake = true;
+        yield return new WaitForSeconds(3);
+        cameraShake.shake = false;
     }
 }
 

@@ -22,9 +22,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float sprintSpeed = 25.0f;
     [SerializeField] private float smoothTime = 0.3f;
     [SerializeField] private GameObject cameraTarget;
+    private GameManager gameManager;
+
 
     private void Awake()
     {
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         cameraTarget = GameObject.FindGameObjectWithTag("PlayerCamTarget");
     }
     private void Start(){
@@ -36,9 +39,10 @@ public class PlayerController : MonoBehaviour
         startCenter = controller.center;
         if (cameraTarget != null) cameraTargetOriginalYOffset = cameraTarget.transform.localPosition.y;
     
-
     }
     void Update(){
+        if (gameManager.gameOver) return;
+        
         groundedPlayer = controller.isGrounded;
         if (groundedPlayer && playerVelocity.y < 0) playerVelocity.y = 0f;
         Vector2 move = inputManager.getMove();

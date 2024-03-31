@@ -455,6 +455,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1528631331267853393}
   - component: {fileID: 4190878350625674668}
+  - component: {fileID: 5686747940850091230}
   m_Layer: 0
   m_Name: DeathCamera
   m_TagString: Untagged
@@ -524,6 +525,19 @@ MonoBehaviour:
         m_Calls: []
   m_LegacyBlendHint: 0
   m_ComponentOwner: {fileID: 5077083693662750639}
+--- !u!114 &5686747940850091230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2354194727304746769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 488b89b1236dcbb4f8347d9dacd680ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shake: 0
 --- !u!1 &2515756217108960155
 GameObject:
   m_ObjectHideFlags: 0
@@ -790,7 +804,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentState: {fileID: 645004973163189119}
-  gameOver: 0
   isPlayerInSafeRoom: 0
   capsule: {fileID: 3690954293832478236}
   agent: {fileID: 4003976375504958840}

@@ -13,22 +13,11 @@ MonoBehaviour:
   m_Name: CinemachineBlenderSettings
   m_EditorClassIdentifier: 
   m_CustomBlends:
-  - m_From: FirstPersonCam
+  - m_From: '**ANY CAMERA**'
     m_To: DeathCamera
     m_Blend:
       m_Style: 4
       m_Time: 0.1
-      m_CustomCurve:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 0
-        m_PostInfinity: 0
-        m_RotationOrder: 0
-  - m_From: DeathCamera
-    m_To: FirstPersonCam
-    m_Blend:
-      m_Style: 1
-      m_Time: 2
       m_CustomCurve:
         serializedVersion: 2
         m_Curve: []

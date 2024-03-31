@@ -17,8 +17,9 @@ public class ChaseStateB : State
 
     private GameObject player;
     
-    private bool gameOver = false;
+    private GameManager gameManager;
     private bool exitGame = false;
+    private bool playerCaught = false;
 
     public SearchStateB searchStateB;
     public PatrolStateB patrolStateB;
@@ -31,7 +32,8 @@ public class ChaseStateB : State
     
     // death camera
     public CinemachineVirtualCamera deathCamera;
-    public CinemachineVirtualCamera mainCamera;
+
+    private CameraShake cameraShake;
 
     // sound 
     private bool isGrowl = false;
@@ -39,23 +41,45 @@ public class ChaseStateB : State
     void Awake()
     {
         player = GameObject.Find("Player");
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();  
+        cameraShake = deathCamera.GetComponent<CameraShake>();      
+    }
+
+    private void StartDeathAnimation() {
+        
+        animator.SetBool("dead", true);
+        this.SwitchToDeathCamera();
+        deathRoar.Play();
+    }
+
+    private void StopAgent() {
+        agent.speed = 0f;
+        agent.isStopped = true;
+        animator.SetBool("idle", true);
+
+        // disable player movement
+        player.GetComponent<PlayerController>().enabled = false;
     }
 
     public override State RunCurrentState() {
         Debug.Log("Chase State");
 
-        if (this.exitGame)
+        // To stop the death animation from playing multiple times
+        if (this.exitGame) {
+            Debug.Log("ChaseStateB: Exit game");
             return this;
+        }
 
-        if (gameOver && !this.exitGame) {
+        // if the game is over, stop the enemy from moving
+        if (this.gameManager.gameOver && !this.exitGame) {
             Debug.Log("ChaseStateB: Game over");
-            animator.SetTrigger("dead");
-            this.SwitchToDeathCamera();
-            agent.speed = 0f;
-            // stop the enemy from moving
-            agent.isStopped = true;
+
+            StopAgent();
+            if (playerCaught)
+                StartDeathAnimation();
+
             this.exitGame = true;
-            deathRoar.Play();
+
             return this;
         }
 
@@ -78,14 +102,12 @@ public class ChaseStateB : State
             source.volume = volume;
             source.Play();
             StartCoroutine(WaitForGrowl());
-        } else {
-
-        }
+        } 
 
         // while the player is in sight, chase the player
         if (IsPlayerInSight()) {
+            Debug.Log("ChaseStateB: Player in sight");
             // Print the distance between the player and the enemy
-            Debug.Log(Vector3.Distance(capsule.transform.position, player.transform.position));
 
             agent.destination = player.transform.position;
 
@@ -93,12 +115,10 @@ public class ChaseStateB : State
             if (Vector3.Distance(capsule.transform.position, player.transform.position) < 2.0f) {
                 // look at player when caught
                 Debug.Log("ChaseStateB: Caught player");
-                gameOver = true;
-                // switchToDeathCamera();
+                this.gameManager.gameOver = true;
+                this.playerCaught = true;
                 return this;
             }
-
-            Debug.Log("ChaseStateB: Player in sight");
             return this;
         } 
 
@@ -152,17 +172,24 @@ public class ChaseStateB : State
     }
 
     public void SwitchToDeathCamera() {
+        // turn on shake effect
         deathCamera.Priority = 11;
-        mainCamera.Priority = 10;
+        
+        StartCoroutine(TurnOffShake());
     }
 
     public void SwitchToMainCamera() {
-        deathCamera.Priority = 10;
-        mainCamera.Priority = 11;
+        deathCamera.Priority = 9;
     }
 
     IEnumerator WaitForGrowl() {
         yield return new WaitForSeconds(5);
         isGrowl = false;
+    }
+
+    IEnumerator TurnOffShake() {
+        cameraShake.shake = true;
+        yield return new WaitForSeconds(1);
+        cameraShake.shake = false;
     }
 }

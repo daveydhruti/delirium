@@ -6,7 +6,7 @@ using UnityEngine.AI;
 public class StateManager : MonoBehaviour
 {
     public State currentState;
-    public bool gameOver = false;
+    private GameManager gameManager;
 
     // Safe Room 
     public bool isPlayerInSafeRoom = false;
@@ -35,12 +35,12 @@ public class StateManager : MonoBehaviour
 
     void Awake() {
         GetAllWaypoints();
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
     }
 
     void Update()
     {
-        if (!gameOver)
-            RunStateMachine();
+        RunStateMachine();
     }
     
     private void RunStateMachine()
