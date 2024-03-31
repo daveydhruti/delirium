@@ -27,7 +27,9 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
-        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        if(GameObject.Find("GameManager")){
+            gameManager = GetComponent<GameManager>();
+        }
         cameraTarget = GameObject.FindGameObjectWithTag("PlayerCamTarget");
     }
     private void Start(){
@@ -41,7 +43,7 @@ public class PlayerController : MonoBehaviour
     
     }
     void Update(){
-        if (gameManager.gameOver) return;
+        if (gameManager && gameManager.gameOver) return;
         
         groundedPlayer = controller.isGrounded;
         if (groundedPlayer && playerVelocity.y < 0) playerVelocity.y = 0f;
