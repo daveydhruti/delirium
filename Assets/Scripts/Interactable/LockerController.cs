@@ -13,7 +13,6 @@ public class LockerController : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
     }
 
-    // Method to open the locker
     public void OpenLocker()
     {
         animator.SetTrigger("open");
