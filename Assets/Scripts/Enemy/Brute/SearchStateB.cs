@@ -7,28 +7,32 @@ using SoundNS;
 
 public class SearchStateB : State
 {
-    private Animator animator;
-    private NavMeshAgent agent;
-    public GameObject capsule;
+    [SerializeField] private Animator animator;
+    [SerializeField] private NavMeshAgent agent;
+    [SerializeField] private GameObject capsule;
 
     private GameObject player;
 
     public ChaseStateB chaseStateB;
     public PatrolStateB patrolStateB;
 
+
     // sight 
-    public float fieldOfViewAngle = 90f;
+    private float fieldOfViewAngle = 180f;
 
     // sound 
     private List<Sound.SoundType> soundTypes = new List<Sound.SoundType> { Sound.SoundType.Test, Sound.SoundType.Breathing, Sound.SoundType.Throwable };
     private bool throwable = false;
     private float soundRange = 25f;
+    
+    [SerializeField] AudioSource growl;
+
+    private float agentWalkSpeed = 3.5f;
+    private float agentRunSpeed = 6.0f;
 
 
     void Awake()
     {
-        agent = GetComponentInParent<UnityEngine.AI.NavMeshAgent>();
-        animator = GetComponentInParent<Animator>();
         player = GameObject.Find("Player");
         // capsule is the parent of the enemy
 
@@ -38,12 +42,23 @@ public class SearchStateB : State
     {
         Debug.Log("Search State");
         HeardSound();
+        if (!growl.isPlaying)
+        {
+            growl.Play();
+        }
 
         // if the player is in sight, chase the player
         if (IsPlayerInSight()) {
             Debug.Log("SearchStateB: Player in sight");
+            animator.SetBool("run", true);
+            animator.SetBool("idle", false);
+            agent.speed = agentRunSpeed;
             return chaseStateB;
         }
+
+        animator.SetBool("run", false);
+        animator.SetBool("idle", false);
+        agent.speed = agentWalkSpeed;
 
         if (patrolStateB.mostRecentSound == null) {
             Debug.Log("SearchStateB: No sound heard");

@@ -9,8 +9,12 @@ TagManager:
   - Hands
   - MiniMapUI
   - Lazer
+  - Emitter
+  - Rod
   - Waypoint
   - Bullet
+  - eyeGuy
+  - Core
   layers:
   - Default
   - TransparentFX
@@ -22,17 +26,17 @@ TagManager:
   - Hands
   - Lurker
   - EnemyWalk
+  - Blur
+  - 
+  - 
+  - 
+  - Player
   - 
   - 
   - 
   - 
   - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - grid
   - 
   - 
   - 

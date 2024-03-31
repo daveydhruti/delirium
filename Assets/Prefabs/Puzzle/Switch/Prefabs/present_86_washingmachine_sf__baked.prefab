@@ -1,0 +1,154 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &331421561288630033
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7899389306622731830}
+  - component: {fileID: 8395610358039658933}
+  m_Layer: 0
+  m_Name: collider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7899389306622731830
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331421561288630033}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0, y: 1.451, z: 0.775}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2420010272671218603}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &8395610358039658933
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331421561288630033}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.2756623, y: 1.1994599, z: 0.41771394}
+  m_Center: {x: 0.015083296, y: 0.099731304, z: -0.29114276}
+--- !u!1001 &2746953846078069824
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.2089275
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2089275
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.2089275
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 16.96
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.030000001
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.36000013
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.69999826
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7141446
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 91.146
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      propertyPath: m_Name
+      value: present_86_washingmachine_sf__baked
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: -940423432686845895, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+    - {fileID: -7023414829051819584, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7899389306622731830}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4458646916867422627}
+  m_SourcePrefab: {fileID: 100100000, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+--- !u!4 &2420010272671218603 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+  m_PrefabInstance: {fileID: 2746953846078069824}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3088987938502828305 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: bcb36eaecbf78334eaabd7da724060e1, type: 3}
+  m_PrefabInstance: {fileID: 2746953846078069824}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4458646916867422627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3088987938502828305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61ce11ff021ee3144838c54be39abeba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
