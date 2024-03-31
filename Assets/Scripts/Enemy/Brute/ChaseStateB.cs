@@ -55,7 +55,7 @@ public class ChaseStateB : State
     private void StopAgent() {
         agent.speed = 0f;
         agent.isStopped = true;
-        animator.SetBool("idle", true);
+        // animator.SetBool("idle", true);
 
         // disable player movement
         player.GetComponent<PlayerController>().enabled = false;
