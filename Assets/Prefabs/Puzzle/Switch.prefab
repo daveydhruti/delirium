@@ -94,7 +94,9 @@ MonoBehaviour:
   monsters: {fileID: 5217744486715903065}
   puzzlePartTwoActive: 0
   Completion: []
+  objectiveTracker: {fileID: 0}
   complete: 0
+  debugCheat: 0
 --- !u!1 &7116942774358403250
 GameObject:
   m_ObjectHideFlags: 0

@@ -16,7 +16,7 @@ public class Asteroid : MonoBehaviour
     void Start()
     {
 
-        ScoreCounter = GameObject.Find("ScoreCounter").GetComponent<TextMeshProUGUI>();
+        // ScoreCounter = GameObject.Find("ScoreCounter").GetComponent<TextMeshProUGUI>();
 
         cam = GameObject.Find("2D Cam").GetComponent<Camera>();
         rb = GetComponent<Rigidbody2D>();

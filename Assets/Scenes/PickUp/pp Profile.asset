@@ -55,7 +55,7 @@ MonoBehaviour:
   active: 1
   intensity:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 0.393
 --- !u!114 &-7214224840578687492
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -83,7 +83,7 @@ MonoBehaviour:
     m_Value: 100
   saturation:
     m_OverrideState: 1
-    m_Value: -27.3
+    m_Value: -29.1
 --- !u!114 &-5700687721889090361
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -102,7 +102,7 @@ MonoBehaviour:
     m_Value: 0
   intensity:
     m_OverrideState: 1
-    m_Value: 0.38
+    m_Value: 0.624
   response:
     m_OverrideState: 0
     m_Value: 0.8
@@ -133,7 +133,7 @@ MonoBehaviour:
     m_Value: 1.24
   scatter:
     m_OverrideState: 0
-    m_Value: 0.7
+    m_Value: 0.679
   clamp:
     m_OverrideState: 0
     m_Value: 65472
@@ -177,7 +177,7 @@ MonoBehaviour:
     m_Value: {x: 0.5, y: 0.5}
   intensity:
     m_OverrideState: 1
-    m_Value: 0.317
+    m_Value: 0.422
   smoothness:
     m_OverrideState: 1
     m_Value: 0.464

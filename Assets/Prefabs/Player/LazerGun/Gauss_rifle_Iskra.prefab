@@ -10038,12 +10038,14 @@ MonoBehaviour:
   heldPosition: {x: -0.09, y: 0.089, z: 0.291}
   heldRotation: {x: -23.3, y: -37.4, z: -6.7}
   heldScale: {x: 1, y: 1, z: 1}
+  originalScale: {x: 0, y: 0, z: 0}
   isOneTimeUse: 0
   isThrowable: 0
   muzzlePoint: {fileID: 1794117740313869197}
   beamLength: 100
   muzzleParticle: {fileID: 3870143625067420568}
   hitParticle: {fileID: 2552802073119959476}
+  dmg: 2
 --- !u!65 &809446443157219420
 BoxCollider:
   m_ObjectHideFlags: 0

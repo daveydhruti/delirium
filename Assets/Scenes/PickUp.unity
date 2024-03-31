@@ -3156,30 +3156,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2021190034}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1201331386 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8045673833794695346, guid: 2681d8c43730510469fde7183541b780, type: 3}
-  m_PrefabInstance: {fileID: 863169467751806904}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1201331387
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1201331386}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53ac686f7142b11448b1fa09a8f9eff2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  objectiveCanvas: {fileID: 1019548800}
-  puzzles:
-  - {fileID: 1807528292}
-  - {fileID: 1895415232}
-  - {fileID: 2006128342}
-  canvasAnimator: {fileID: 1019548801}
-  objText: {fileID: 1112367615}
 --- !u!4 &1208672770 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8750704198650675314, guid: 5f6d69b765f051744b368522c21e7ccd, type: 3}
@@ -5322,6 +5298,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5245555024679202386, guid: 2681d8c43730510469fde7183541b780, type: 3}
+      propertyPath: objText
+      value: 
+      objectReference: {fileID: 1112367615}
+    - target: {fileID: 5245555024679202386, guid: 2681d8c43730510469fde7183541b780, type: 3}
+      propertyPath: canvasAnimator
+      value: 
+      objectReference: {fileID: 1019548801}
+    - target: {fileID: 5245555024679202386, guid: 2681d8c43730510469fde7183541b780, type: 3}
+      propertyPath: objectiveCanvas
+      value: 
+      objectReference: {fileID: 1019548800}
+    - target: {fileID: 5245555024679202386, guid: 2681d8c43730510469fde7183541b780, type: 3}
+      propertyPath: puzzles.Array.data[0]
+      value: 
+      objectReference: {fileID: 1807528292}
+    - target: {fileID: 5245555024679202386, guid: 2681d8c43730510469fde7183541b780, type: 3}
+      propertyPath: puzzles.Array.data[1]
+      value: 
+      objectReference: {fileID: 1895415232}
+    - target: {fileID: 5245555024679202386, guid: 2681d8c43730510469fde7183541b780, type: 3}
+      propertyPath: puzzles.Array.data[2]
+      value: 
+      objectReference: {fileID: 2006128342}
     - target: {fileID: 8045673833794695346, guid: 2681d8c43730510469fde7183541b780, type: 3}
       propertyPath: m_Name
       value: PlayerObjectiveManager
@@ -5329,10 +5329,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8045673833794695346, guid: 2681d8c43730510469fde7183541b780, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1201331387}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2681d8c43730510469fde7183541b780, type: 3}
 --- !u!222 &917070759150118839
 CanvasRenderer:
@@ -5459,10 +5456,6 @@ PrefabInstance:
     - target: {fileID: 7116942774358403250, guid: 7f6f5af4f48a6cb43b55c4b867a6013e, type: 3}
       propertyPath: m_Name
       value: Switch
-      objectReference: {fileID: 0}
-    - target: {fileID: 7116942774358403250, guid: 7f6f5af4f48a6cb43b55c4b867a6013e, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5651,10 +5644,6 @@ PrefabInstance:
     - target: {fileID: 2902274784441670668, guid: 00e0b8b48a3da4d4f8efcfc1b6e0e8a7, type: 3}
       propertyPath: m_Name
       value: Gauss_rifle_Iskra
-      objectReference: {fileID: 0}
-    - target: {fileID: 3495561644992645962, guid: 00e0b8b48a3da4d4f8efcfc1b6e0e8a7, type: 3}
-      propertyPath: dmg
-      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5861,7 +5850,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!223 &3914942676195137008
 Canvas:
   m_ObjectHideFlags: 0
@@ -6705,14 +6694,6 @@ PrefabInstance:
     - target: {fileID: 7645260291381367964, guid: be8d7f472daa6614888a9ec8673fe950, type: 3}
       propertyPath: m_Name
       value: Lazer Puzzle
-      objectReference: {fileID: 0}
-    - target: {fileID: 7645260291381367964, guid: be8d7f472daa6614888a9ec8673fe950, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9213430685366677640, guid: be8d7f472daa6614888a9ec8673fe950, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 1.23
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7631,10 +7612,6 @@ PrefabInstance:
       propertyPath: playerInventory
       value: 
       objectReference: {fileID: 1096744110}
-    - target: {fileID: 1149535866449543843, guid: 0883c8453e321ef458f6dd76c4e135e9, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -4.77
-      objectReference: {fileID: 0}
     - target: {fileID: 2031209011855752624, guid: 0883c8453e321ef458f6dd76c4e135e9, type: 3}
       propertyPath: m_Name
       value: EyePuzzle
@@ -7678,22 +7655,6 @@ PrefabInstance:
     - target: {fileID: 2191367605839295081, guid: 0883c8453e321ef458f6dd76c4e135e9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6659227714480596384, guid: 0883c8453e321ef458f6dd76c4e135e9, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 8.99
-      objectReference: {fileID: 0}
-    - target: {fileID: 6930470158329586272, guid: 0883c8453e321ef458f6dd76c4e135e9, type: 3}
-      propertyPath: breakForce
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 8421022618418981094, guid: 0883c8453e321ef458f6dd76c4e135e9, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 7.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 8421022618418981094, guid: 0883c8453e321ef458f6dd76c4e135e9, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -6.16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7940,10 +7901,6 @@ PrefabInstance:
     - target: {fileID: 5666492144704231665, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
       propertyPath: m_Name
       value: Datalog 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5666492144704231665, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
-      propertyPath: m_Layer
-      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
       propertyPath: m_LocalPosition.x

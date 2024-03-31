@@ -228,6 +228,7 @@ MonoBehaviour:
   - {fileID: 1151019417469758494}
   - {fileID: 5230092587286258041}
   lockerController: {fileID: 5132348366020921112}
+  hacks: 0
 --- !u!1 &5056991360273180768
 GameObject:
   m_ObjectHideFlags: 0
@@ -5617,7 +5618,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 345616729514213941, guid: 6e92d0faca4dbfb4d9d9bd2b5bc4ce7d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.65
+      value: 1.23
       objectReference: {fileID: 0}
     - target: {fileID: 345616729514213941, guid: 6e92d0faca4dbfb4d9d9bd2b5bc4ce7d, type: 3}
       propertyPath: m_LocalRotation.w

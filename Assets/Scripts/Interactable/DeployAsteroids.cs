@@ -41,7 +41,7 @@ public class DeployAsteroids : MonoBehaviour
     void Update()
     {
 
-        ScoreCounter = GameObject.Find("ScoreCounter").GetComponent<TextMeshProUGUI>();
+        // ScoreCounter = GameObject.Find("ScoreCounter").GetComponent<TextMeshProUGUI>();
         
         
 
