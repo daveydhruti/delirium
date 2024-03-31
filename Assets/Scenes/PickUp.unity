@@ -3519,7 +3519,6 @@ MonoBehaviour:
   LazerPuzzle: {fileID: 1924026818}
   EyeGuyPuzzle: {fileID: 1944911707}
   CanvasAnimator: {fileID: 0}
-  AsteroidPuzzle: {fileID: 1607900362}
 --- !u!1001 &1393974531
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3559,6 +3558,10 @@ PrefabInstance:
     - target: {fileID: 3576376310193166820, guid: fa1efd706b05ab6428ed73933528679c, type: 3}
       propertyPath: m_Name
       value: 2D Asteroid Task
+      objectReference: {fileID: 0}
+    - target: {fileID: 3576376310193166820, guid: fa1efd706b05ab6428ed73933528679c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7494673244123700451, guid: fa1efd706b05ab6428ed73933528679c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4066,11 +4069,6 @@ Mesh:
     offset: 0
     size: 0
     path: 
---- !u!1 &1607900362 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3576376310193166820, guid: fa1efd706b05ab6428ed73933528679c, type: 3}
-  m_PrefabInstance: {fileID: 1393974531}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1608057066
 GameObject:
   m_ObjectHideFlags: 0

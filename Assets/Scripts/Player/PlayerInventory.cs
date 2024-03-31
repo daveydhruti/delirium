@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.PlasticSCM.Editor.WebApi;
 using UnityEngine;
+using System;
 
 public class PlayerInventory : MonoBehaviour{
     public PickUpItem currentItem;
@@ -9,8 +10,7 @@ public class PlayerInventory : MonoBehaviour{
     [SerializeField] private Transform dropPoint;
     [SerializeField] private float dropForce = 2.0f;
     [SerializeField] private PlayerAnimations anim;
-
-
+    public event Action OnGunPickedUp;
     public void PickupItem(PickUpItem item){
         item.Interactable();
         if (currentItem != null){
@@ -21,6 +21,7 @@ public class PlayerInventory : MonoBehaviour{
         }
         currentItem = item;
         if(currentItem.CompareTag("Lazer")){
+            OnGunPickedUp?.Invoke();
             anim.setHoldingLazer(true);
         }
         currentItem.transform.SetParent(handTransform);

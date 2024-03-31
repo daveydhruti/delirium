@@ -1,16 +1,19 @@
 using System.Collections.Generic;
+using UnityEditorInternal;
 using UnityEngine;
+using System;
 
-public class AdapterMain : MonoBehaviour
+public class AdapterMain : MonoBehaviour, InterfacePuzzle
 {
     public Receiver[] receivers;
+    public event Action OnPuzzleCompleted;
     [SerializeField] private LockerController lockerController;
-
     void Update()
     {
         if (AreAllReceiversActivated())
         {
             lockerController.OpenLocker();
+            OnPuzzleCompleted?.Invoke();
         }
     }
 
