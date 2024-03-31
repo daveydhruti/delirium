@@ -9,7 +9,7 @@ public class ObjectiveTracker : MonoBehaviour
     [SerializeField] GameObject LazerPuzzle;
     [SerializeField] GameObject EyeGuyPuzzle;
     [SerializeField] Animator CanvasAnimator;
-    // [SerializeField] GameObject AsteroidPuzzle;
+    [SerializeField] GameObject AsteroidPuzzle;
 
     public void startObjective(){
         // animator.SetTrigger();
