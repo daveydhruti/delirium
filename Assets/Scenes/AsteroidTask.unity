@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18028352, g: 0.22571376, b: 0.3069224, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -2189,11 +2189,6 @@ Mesh:
     offset: 0
     size: 0
     path: 
---- !u!224 &668509666 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 3963414035542946514, guid: 5f6d69b765f051744b368522c21e7ccd, type: 3}
-  m_PrefabInstance: {fileID: 8920179198839699783}
-  m_PrefabAsset: {fileID: 0}
 --- !u!108 &705507994 stripped
 Light:
   m_CorrespondingSourceObject: {fileID: 3972984798973218608, guid: d46004b1f4c6e424db1da2ab939fad7e, type: 3}
@@ -3252,6 +3247,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2021190034}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+
 --- !u!1 &1166036908
 GameObject:
   m_ObjectHideFlags: 0
@@ -3458,6 +3454,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1168360426}
   m_CullTransparentMesh: 1
+
 --- !u!43 &1432768036
 Mesh:
   m_ObjectHideFlags: 0
@@ -3754,6 +3751,7 @@ MonoBehaviour:
   originalScale: {x: 0, y: 0, z: 0}
   isOneTimeUse: 0
   isThrowable: 0
+
 --- !u!1 &1545448677
 GameObject:
   m_ObjectHideFlags: 0
@@ -4677,6 +4675,7 @@ MonoBehaviour:
   originalScale: {x: 0, y: 0, z: 0}
   isOneTimeUse: 0
   isThrowable: 0
+
 --- !u!1 &1883588812
 GameObject:
   m_ObjectHideFlags: 0
@@ -5672,7 +5671,7 @@ PrefabInstance:
     - target: {fileID: 6718525069093483110, guid: fa1efd706b05ab6428ed73933528679c, type: 3}
       propertyPath: TaskScreen
       value: 
-      objectReference: {fileID: 1883588812}
+      objectReference: {fileID: 0}
     - target: {fileID: 7494673244123700451, guid: fa1efd706b05ab6428ed73933528679c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -116.58
@@ -6038,6 +6037,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerUiManager
       objectReference: {fileID: 0}
+    - target: {fileID: 6244703223695465928, guid: 5f6d69b765f051744b368522c21e7ccd, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6244703223695465928, guid: 5f6d69b765f051744b368522c21e7ccd, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6244703223695465928, guid: 5f6d69b765f051744b368522c21e7ccd, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7659890865186846845, guid: 5f6d69b765f051744b368522c21e7ccd, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7659890865186846845, guid: 5f6d69b765f051744b368522c21e7ccd, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8750704198650675314, guid: 5f6d69b765f051744b368522c21e7ccd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 160.5
@@ -6080,10 +6099,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 3963414035542946514, guid: 5f6d69b765f051744b368522c21e7ccd, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1883588813}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f6d69b765f051744b368522c21e7ccd, type: 3}
 --- !u!1660057539 &9223372036854775807

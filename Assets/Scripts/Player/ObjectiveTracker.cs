@@ -7,23 +7,24 @@ using UnityEngine;
 public class ObjectiveTracker : MonoBehaviour
 {
     [SerializeField] private Canvas objectiveCanvas;
-    [SerializeField] private GameObject[] puzzles; // Array of puzzle GameObjects
+    [SerializeField] private GameObject[] puzzles;
     [SerializeField] private Animator canvasAnimator;
     [SerializeField] private TextMeshProUGUI objText;
+    private int hullo = 1;
 
     private Queue<string> objectives = new Queue<string>();
 
     private void Start()
     {    
         objectives.Enqueue("Memory");
+        objectives.Enqueue("Lazer Puzzle");
         objectives.Enqueue("Confront Eye Guy");
-        // objectives.Enqueue("Confront Eye Guy");
-
-        // Subscribe to puzzle completion events
 
         SequencePuzzleManager sequencePuzzleManager = puzzles[0].GetComponent<SequencePuzzleManager>();
-        EyeGuyPuzzleController eyeGuyPuzzleController = puzzles[1].GetComponent<EyeGuyPuzzleController>();
+        AdapterMain adapterMain = puzzles[1].GetComponent<AdapterMain>();
+        EyeGuyPuzzleController eyeGuyPuzzleController = puzzles[2].GetComponent<EyeGuyPuzzleController>();
         sequencePuzzleManager.OnPuzzleCompleted += () => OnPuzzleCompleted();
+        adapterMain.OnPuzzleCompleted += () => OnPuzzleCompleted();
         eyeGuyPuzzleController.OnPuzzleCompleted += () => OnPuzzleCompleted();
         if (objectives.Count > 0)
         Debug.Log("Startign memory puzzle");
@@ -32,10 +33,10 @@ public class ObjectiveTracker : MonoBehaviour
 
     private void OnPuzzleCompleted()
     {
-        Debug.Log("Finished Memory");
+        Debug.Log(hullo);
+        hullo+=1;
         objectives.Dequeue();
         if (objectives.Count > 0){
-            Debug.Log("Playing eyehuy");
             PlayNext(objectives.Peek());
         }
         else{
@@ -71,7 +72,7 @@ public class ObjectiveTracker : MonoBehaviour
 
     private IEnumerator DisableAfterAnimation(Canvas canvas)
     {
-        yield return new WaitForSeconds(1); // Wait for fade out animation to complete
+        yield return new WaitForSeconds(1);
         canvas.enabled = false;
     }
 }

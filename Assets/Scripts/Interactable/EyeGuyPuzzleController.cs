@@ -41,6 +41,7 @@ public class EyeGuyPuzzleController : MonoBehaviour
             if (eyeGuyScript != null)
             {
                 eyeGuyScript.eyeGuyKilled -= EyeGuyDestroyedHandler;
+                Destroy(eyeGuyObject);
             }
         }
     }
@@ -62,6 +63,7 @@ public class EyeGuyPuzzleController : MonoBehaviour
         eyeGuysDestroyed++;
         if (eyeGuysDestroyed >= eyeGuys.Length)
         {
+
             Debug.Log("KILL MYSELF");
             PuzzleCompleted();
         }

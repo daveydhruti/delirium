@@ -13,7 +13,6 @@ public class DeployAsteroids : MonoBehaviour
     public bool GameStarted = false;
     public TextMeshProUGUI ScoreCounter;
     private int score;
-    // Start is called before the first frame update
     void Start()
     {
 
@@ -41,7 +40,10 @@ public class DeployAsteroids : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
         ScoreCounter = GameObject.Find("ScoreCounter").GetComponent<TextMeshProUGUI>();
+        
+        
 
         score = int.Parse(ScoreCounter.text);
 
