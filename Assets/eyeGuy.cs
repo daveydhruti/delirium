@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.ShaderGraph.Internal;
+using UnityEditorInternal;
 using UnityEngine;
+using System;
 
 public class eyeGuy : MonoBehaviour
 {
@@ -13,7 +15,8 @@ public class eyeGuy : MonoBehaviour
     [SerializeField] private AudioClip Gush;
     private bool isBroken;
     private Animator anim;
-    private CapsuleCollider capsuleCollider;
+    public event Action eyeGuyKilled;
+
 
 
     private void Awake()
@@ -23,7 +26,6 @@ public class eyeGuy : MonoBehaviour
     }
     private void Update()
     {
-        Debug.Log(heath);
     }
     public void takeDmg(float dmg){
         heath = heath - dmg;
@@ -31,6 +33,9 @@ public class eyeGuy : MonoBehaviour
             die();
 
         }
+    }
+    private void destroyEyeGuy(){
+        eyeGuyKilled?.Invoke();
     }
     private void die(){
         if(isBroken) return;
@@ -57,6 +62,6 @@ public class eyeGuy : MonoBehaviour
             ParticleSystem instantiatedGuts = Instantiate(Guts, transform.position, Quaternion.identity);
             instantiatedGuts.Play();
         }
-        Destroy(gameObject);
+        destroyEyeGuy();
     }
 }

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class SequencePuzzleManager : MonoBehaviour
 {
@@ -15,42 +16,47 @@ public class SequencePuzzleManager : MonoBehaviour
     private bool sequenceCompleted = false;
     public bool puzzlePartTwoActive = false;
     public List<Container> Completion = new List<Container>();
-    public bool complete;
+    [SerializeField] private ObjectiveTracker objectiveTracker;
+    public bool complete = false;
+    public event Action OnPuzzleCompleted;
+
+    [SerializeField] private bool debugCheat = false;
 
 void Update(){
-    if(Completion.Count == 4 && !complete){
+    if((Completion.Count == 4 && !complete) || debugCheat && !complete){
+        Debug.Log("Yaya");
         complete = true;
+        OnPuzzleCompleted?.Invoke();
 
     }
     
 }
+void Awake() {
+    OnPuzzleCompleted += DebugEventInvocation;
+}
+
+private void DebugEventInvocation() {
+    Debug.Log("OnPuzzleCompleted was invoked.");
+}
+
+void OnDestroy() {
+    OnPuzzleCompleted -= DebugEventInvocation; // Don't forget to unsubscribe
+}
 void GeneratePuzzleKey()
 {
     puzzleKey.Clear();
-
-    // Assuming sequenceOrder contains indices for the screens,
-    // and each index corresponds to a specific symbol texture.
-    for (int i = 0; i < sequenceOrder.Length; i++)
-    {
-        // The texture that appeared on screen 'i'
+    for (int i = 0; i < sequenceOrder.Length; i++){
         Texture symbolTexture = sequenceTextures[sequenceOrder[i]];
-        
-        // Map the symbol texture to its position in the sequence + 1
-        // (since you mentioned it starts from 1, not 0)
         puzzleKey[symbolTexture] = i + 1;
     }
-
-    // Debugging: Print the puzzle key
-    foreach (KeyValuePair<Texture, int> entry in puzzleKey)
-    {
+    foreach (KeyValuePair<Texture, int> entry in puzzleKey){
         Debug.Log($"Symbol {entry.Key.name} corresponds to screen number {entry.Value}.");
     }
 }
 
     public void StartPuzzle()
     {
-        if (!sequenceCompleted)
-        {
+        if (!sequenceCompleted){
             currentInputIndex = 0;
             GenerateSequence();
             GeneratePuzzleKey();
@@ -72,7 +78,7 @@ void GeneratePuzzleKey()
         for (int i = 0; i < textureIndices.Count; i++)
         {
             int temp = textureIndices[i];
-            int randomIndex = Random.Range(i, textureIndices.Count);
+            int randomIndex = UnityEngine.Random.Range(i, textureIndices.Count);
             textureIndices[i] = textureIndices[randomIndex];
             textureIndices[randomIndex] = temp;
         }
@@ -155,6 +161,11 @@ void GeneratePuzzleKey()
         StartPuzzle();
     }
     public void addCompletion(Container container){
+
         Completion.Add(container);
+
+    }
+    public bool Containing(Container container){
+        return Completion.Contains(container);
     }
 }

@@ -76,7 +76,6 @@ public Vector3 DirFromAngle(float angleInDegrees, bool angleIsGlobal)
 
                 if (!hasSeenPlayer)
                 {
-                    Debug.Log("Player detected by imp!");
                     hasSeenPlayer = true;
                     animator.SetBool("SeePlayer", true); // Using SetBool for continuous state
                     if (!audioSource.isPlaying)

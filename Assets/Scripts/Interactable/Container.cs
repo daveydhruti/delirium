@@ -45,7 +45,9 @@ public class Container : MonoBehaviour
         }
         else if(puzzleKey[containerSymbol] == objectCount){
             isComplete = true;
-            sequencePuzzleManager.addCompletion(this);
+            if(!sequencePuzzleManager.Containing(this)){
+                sequencePuzzleManager.addCompletion(this);
+            }
         }
         else{
             ResetContainer();
