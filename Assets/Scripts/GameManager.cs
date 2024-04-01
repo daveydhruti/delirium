@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     public bool playerInTimerRunning = false; // Flag to track if the player in timer is running
     public bool playerOutTimerRunning = false; // Flag to track if the player out timer is running
 
+    public bool isSafeRoomActive = true;
 
 
     IEnumerator Wait()
