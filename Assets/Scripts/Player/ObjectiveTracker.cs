@@ -21,9 +21,11 @@ public class ObjectiveTracker : MonoBehaviour
         objectives.Enqueue("Confront Eye Guy");
 
         SequencePuzzleManager sequencePuzzleManager = puzzles[0].GetComponent<SequencePuzzleManager>();
-        AdapterMain adapterMain = puzzles[1].GetComponent<AdapterMain>();
-        EyeGuyPuzzleController eyeGuyPuzzleController = puzzles[2].GetComponent<EyeGuyPuzzleController>();
+        DeployAsteroids deployAsteroids = puzzles[1].GetComponent<DeployAsteroids>();
+        AdapterMain adapterMain = puzzles[2].GetComponent<AdapterMain>();
+        EyeGuyPuzzleController eyeGuyPuzzleController = puzzles[3].GetComponent<EyeGuyPuzzleController>();
         sequencePuzzleManager.OnPuzzleCompleted += () => OnPuzzleCompleted();
+        deployAsteroids.OnPuzzleComplete += () => OnPuzzleCompleted();
         adapterMain.OnPuzzleCompleted += () => OnPuzzleCompleted();
         eyeGuyPuzzleController.OnPuzzleCompleted += () => OnPuzzleCompleted();
         if (objectives.Count > 0)

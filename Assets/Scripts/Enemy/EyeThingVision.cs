@@ -29,26 +29,26 @@ public class EyeThingVision : MonoBehaviour
         audioSource.PlayOneShot(laughClip);
     }
     }
-// void OnDrawGizmosSelected()
-// {
-//     Gizmos.color = Color.white;
-//     Gizmos.DrawWireSphere(transform.position, viewRadius);
+void OnDrawGizmosSelected()
+{
+    Gizmos.color = Color.white;
+    Gizmos.DrawWireSphere(transform.position, viewRadius);
 
-//     Vector3 viewAngleA = DirFromAngle(-viewAngle / 2, false);
-//     Vector3 viewAngleB = DirFromAngle(viewAngle / 2, false);
+    Vector3 viewAngleA = DirFromAngle(-viewAngle / 2, false);
+    Vector3 viewAngleB = DirFromAngle(viewAngle / 2, false);
 
-//     Gizmos.DrawLine(transform.position, transform.position + viewAngleA * viewRadius);
-//     Gizmos.DrawLine(transform.position, transform.position + viewAngleB * viewRadius);
+    Gizmos.DrawLine(transform.position, transform.position + viewAngleA * viewRadius);
+    Gizmos.DrawLine(transform.position, transform.position + viewAngleB * viewRadius);
 
-//     // Draw field of view
-//     Gizmos.color = Color.yellow;
-//     float stepSize = viewAngle / 10;
-//     for (float step = -viewAngle / 2; step <= viewAngle / 2; step += stepSize)
-//     {
-//         Vector3 direction = DirFromAngle(step, false);
-//         Gizmos.DrawLine(transform.position, transform.position + direction * viewRadius);
-//     }
-// }
+    // Draw field of view
+    Gizmos.color = Color.yellow;
+    float stepSize = viewAngle / 10;
+    for (float step = -viewAngle / 2; step <= viewAngle / 2; step += stepSize)
+    {
+        Vector3 direction = DirFromAngle(step, false);
+        Gizmos.DrawLine(transform.position, transform.position + direction * viewRadius);
+    }
+}
 
 // Helper method to get a direction vector from an angle
 public Vector3 DirFromAngle(float angleInDegrees, bool angleIsGlobal)

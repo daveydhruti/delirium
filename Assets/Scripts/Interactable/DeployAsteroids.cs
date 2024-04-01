@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using System;
+using System.Diagnostics.Tracing;
 
 public class DeployAsteroids : MonoBehaviour
 {
@@ -12,7 +14,11 @@ public class DeployAsteroids : MonoBehaviour
     public bool spawning = false;
     public bool GameStarted = false;
     public TextMeshProUGUI ScoreCounter;
+    private bool isComplete = false;
+
+    public GameObject AsteroidCanvas;
     private int score;
+    public event Action OnPuzzleComplete;
     // Start is called before the first frame update
     void Start()
     {
@@ -24,7 +30,7 @@ public class DeployAsteroids : MonoBehaviour
     {
         Debug.Log("Spawned Asteroid!");
         GameObject a = Instantiate(asteroidPrefab) as GameObject;
-        a.transform.position = new Vector3(-105, Random.Range(-2, 5.5f), 21);
+        a.transform.position = new Vector3(-105, UnityEngine.Random.Range(-2, 5.5f), 21);
         Debug.Log(-screenBounds.y + "" +screenBounds.y);
         Destroy(a,6);
     }
@@ -41,7 +47,7 @@ public class DeployAsteroids : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        ScoreCounter = GameObject.Find("ScoreCounter").GetComponent<TextMeshProUGUI>();
+        //ScoreCounter = GameObject.Find("ScoreCounter").GetComponent<TextMeshProUGUI>();
 
         score = int.Parse(ScoreCounter.text);
 
@@ -49,6 +55,14 @@ public class DeployAsteroids : MonoBehaviour
         {
             StartCoroutine(asteroidWave());
             Debug.Log("Spawn Loop");
+        }
+
+        if (score == 10 && !isComplete){
+            //Sounds
+            isComplete = true;
+            AsteroidCanvas.SetActive(false);
+            OnPuzzleComplete?.Invoke();
+
         }
     }
 }
