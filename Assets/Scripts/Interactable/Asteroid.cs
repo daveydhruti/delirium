@@ -15,9 +15,8 @@ public class Asteroid : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-
-        // ScoreCounter = GameObject.Find("ScoreCounter").GetComponent<TextMeshProUGUI>();
-
+        ScoreCounter = GameObject.Find("ScoreCounter").GetComponent<TextMeshProUGUI>();
+        
         cam = GameObject.Find("2D Cam").GetComponent<Camera>();
         rb = GetComponent<Rigidbody2D>();
         rb.velocity = new Vector2(-speed, 0);
@@ -28,6 +27,7 @@ public class Asteroid : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+       
         if(transform.position.x < screenBounds.x * 2)
         {
             Destroy(this.gameObject);
