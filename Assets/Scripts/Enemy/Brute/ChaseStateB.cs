@@ -49,8 +49,7 @@ public class ChaseStateB : State
         
         animator.SetBool("dead", true);
         this.SwitchToDeathCamera();
-        deathRoar.Play();
-    }
+        }
 
     private void StopAgent() {
         agent.speed = 0f;
@@ -112,10 +111,11 @@ public class ChaseStateB : State
             agent.destination = player.transform.position;
 
             // check if enemy has reached player
-            if (Vector3.Distance(capsule.transform.position, player.transform.position) < 2.0f) {
+            if (Vector3.Distance(capsule.transform.position, player.transform.position) < 3.0f) {
                 // look at player when caught
                 Debug.Log("ChaseStateB: Caught player");
-                this.gameManager.gameOver = true;
+                gameManager.GameOver();
+
                 this.playerCaught = true;
                 return this;
             }
@@ -174,7 +174,6 @@ public class ChaseStateB : State
     public void SwitchToDeathCamera() {
         // turn on shake effect
         deathCamera.Priority = 11;
-        
         StartCoroutine(TurnOffShake());
     }
 
@@ -189,7 +188,7 @@ public class ChaseStateB : State
 
     IEnumerator TurnOffShake() {
         cameraShake.shake = true;
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(2);
         cameraShake.shake = false;
     }
 }

@@ -11,17 +11,21 @@ public class ChaseState1 : State
     public NavMeshAgent agent;
     public GameObject capsule;
     public FollowState1 FollowState1;
+
+
     private float chaseRange = 10.0f;
-    private Animator animator;
-    private AudioSource licking;
     private bool exitGame = false;
 
-    // death camera
-    public CinemachineVirtualCamera deathCamera;
 
     private GameManager gameManager;
 
+    
+    [SerializeField] private AudioSource deathScream;
+    private AudioSource licking;
+    private Animator animator;
+    [Header("Camera")]
     private CameraShake cameraShake;
+    public CinemachineVirtualCamera deathCamera;
 
 
     void Awake()
@@ -38,6 +42,9 @@ public class ChaseState1 : State
     {
         animator.SetBool("death", true);
         SwitchToDeathCamera();
+        deathScream.Play();
+        // stop playing licking sound
+        licking.Stop();
     }
 
     private void StopAgent()
@@ -88,6 +95,7 @@ public class ChaseState1 : State
             animator.SetBool("idle", false);
             if (!licking.isPlaying)
             {
+                Debug.Log("licking");
                 licking.Play();
             }
             agent.speed = 6.0f;
@@ -110,13 +118,8 @@ public class ChaseState1 : State
     
     IEnumerator TurnOffShake() {
         cameraShake.shake = true;
-        yield return new WaitForSeconds(3);
+        yield return new WaitForSeconds(2);
         cameraShake.shake = false;
     }
 }
 
-/*
-    fix lurker sfae room
-    death cam  
-    
-*/
