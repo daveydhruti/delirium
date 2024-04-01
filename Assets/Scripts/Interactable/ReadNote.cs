@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -12,6 +13,8 @@ public class ReadNote : InteractionMaster
     [SerializeField] Slider slider;
     [SerializeField] GameObject Page;
     [SerializeField] PlayerController playerController;
+    [SerializeField] string content;
+    [SerializeField] TextMeshProUGUI contentField;
     private void Awake()
     {
         Page.SetActive(false);
@@ -21,6 +24,7 @@ public class ReadNote : InteractionMaster
         img.enabled = false;
         playerController.enabled = false;
         Page.SetActive(true);
+        contentField.text = content;
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
     }

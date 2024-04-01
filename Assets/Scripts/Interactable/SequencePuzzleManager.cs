@@ -20,6 +20,7 @@ public class SequencePuzzleManager : MonoBehaviour
     public bool complete = false;
     public event Action OnPuzzleCompleted;
 
+
     [SerializeField] private bool debugCheat = false;
 
 void Update(){

@@ -103,7 +103,7 @@ public class PatrolStateB : State
     }
 
     public override State RunCurrentState() {
-        Debug.Log("Patrol State");
+        // Debug.Log("Patrol State");
         // sound 
         if (!growl.isPlaying)
         {

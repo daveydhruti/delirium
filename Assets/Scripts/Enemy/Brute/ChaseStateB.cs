@@ -61,17 +61,17 @@ public class ChaseStateB : State
     }
 
     public override State RunCurrentState() {
-        Debug.Log("Chase State");
+        // Debug.Log("Chase State");
 
         // To stop the death animation from playing multiple times
         if (this.exitGame) {
-            Debug.Log("ChaseStateB: Exit game");
+            // Debug.Log("ChaseStateB: Exit game");
             return this;
         }
 
         // if the game is over, stop the enemy from moving
         if (this.gameManager.gameOver && !this.exitGame) {
-            Debug.Log("ChaseStateB: Game over");
+            // Debug.Log("ChaseStateB: Game over");
 
             StopAgent();
             if (playerCaught)
@@ -89,7 +89,7 @@ public class ChaseStateB : State
 
 
         if (HeardSound()) {
-            Debug.Log("ChaseStateB: Heard sound");
+            // Debug.Log("ChaseStateB: Heard sound");
         }
 
 
@@ -105,7 +105,7 @@ public class ChaseStateB : State
 
         // while the player is in sight, chase the player
         if (IsPlayerInSight()) {
-            Debug.Log("ChaseStateB: Player in sight");
+            // Debug.Log("ChaseStateB: Player in sight");
             // Print the distance between the player and the enemy
 
             agent.destination = player.transform.position;
