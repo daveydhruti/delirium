@@ -5995,6 +5995,7 @@ MonoBehaviour:
   GameStarted: 0
   ScoreCounter: {fileID: 8061241617990225058}
   AsteroidCanvas: {fileID: 0}
+  lockerController: {fileID: 0}
 --- !u!4 &4321137406658462462
 Transform:
   m_ObjectHideFlags: 0
@@ -7401,6 +7402,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 14
       objectReference: {fileID: 0}
+    - target: {fileID: 6126060247036618941, guid: 83fba5e20c47a554aa63a7ab3e7955bc, type: 3}
+      propertyPath: interactText
+      value: 
+      objectReference: {fileID: 320638042}
     - target: {fileID: 6266706123002246799, guid: 83fba5e20c47a554aa63a7ab3e7955bc, type: 3}
       propertyPath: m_Layer
       value: 14

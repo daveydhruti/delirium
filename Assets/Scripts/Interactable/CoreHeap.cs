@@ -24,6 +24,7 @@ public class CoreHeap : InteractionMaster
         }
         GameObject temp = Instantiate(core);
         coreTracker.Add(temp);
+        Debug.Log("Picked");
         playerInventory.PickupItem(temp.GetComponent<corePickup>());
     }
     public void destroyCore(){
