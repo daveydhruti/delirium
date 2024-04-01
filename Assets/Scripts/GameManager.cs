@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
 
     IEnumerator Wait()
     {
-        yield return new WaitForSeconds(3);
+        yield return new WaitForSeconds(2);
         gameOverScreen.Setup();
     }
 

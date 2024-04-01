@@ -7,15 +7,20 @@ public class StateManager : MonoBehaviour
 {
     public State currentState;
     private GameManager gameManager;
-
+    private bool isPlayerInSpawnRoom = false;
     // Safe Room 
     public bool isPlayerInSafeRoom = false;
+    public bool playerInTimerRunning = false; // Flag to track if the player in timer is running
+    public bool playerOutTimerRunning = false; // Flag to track if the player out timer is running
+
 
     // waypoint 
     private GameObject[] waypoints;
 
     private Vector3 nextWaypoint;
     private bool first = false;
+
+    public bool following = false;
 
     private Vector3 GetRandomWaypoint() {
         GameObject waypoint = waypoints[Random.Range(0, waypoints.Length)];
@@ -43,23 +48,42 @@ public class StateManager : MonoBehaviour
         RunStateMachine();
     }
     
-    private void RunStateMachine()
-    {
+    void GoToNextState() {
         // assign next state as value returned from running the method RunCurrentState() of the current state
-        if (!isPlayerInSafeRoom) {
-            State nextState = currentState?.RunCurrentState();
-            if (nextState != null)
-            {
-                    first = false; 
-                    SwitchToNextState(nextState);
-                    Debug.Log("Not in safe room");
-            }
-        } // Switch to the next state
-        else {
-            GoToWaypoint();
-            Debug.Log("In safe room");
+        State nextState = currentState?.RunCurrentState();
+        if (nextState != null)
+        {
+            first = false; 
+            SwitchToNextState(nextState);
         }
     }
+
+
+    private void RunStateMachine() 
+    {
+        if (isPlayerInSpawnRoom) {
+            return;
+        }
+        if (isPlayerInSafeRoom)
+        {
+            if (!playerInTimerRunning)
+            {
+                GoToNextState();
+                following = true;
+            } else {
+                GoToWaypoint();
+                following = false;
+            }
+        }
+        else
+        {
+            // Player is not in safe room, chase the player
+            GoToNextState();
+            following = true;
+        }
+    }
+
+
 
     private void SwitchToNextState(State nextState)
     {
@@ -68,6 +92,8 @@ public class StateManager : MonoBehaviour
     
     }
   
+ 
+
     private void GoToWaypoint() {
         
         if (HasReachedDestination() || !first) {
@@ -79,3 +105,4 @@ public class StateManager : MonoBehaviour
     
 
 }
+
