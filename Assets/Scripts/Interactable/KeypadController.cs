@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.InputSystem;
+using System;
 public class KeypadController : MonoBehaviour
 {
-    public string correctPassword = "1234";
+    public string correctPassword = "7158";
     private string enteredPassword = "";
     public TextMeshPro displayText;
     [SerializeField] private Material keypadMaterial;
@@ -14,6 +15,8 @@ public class KeypadController : MonoBehaviour
     [SerializeField] private Color greyStatic = new Color(1.031446f,1.031446f,1.031446f,0f);
     [SerializeField] private AudioClip wrongPasswordSound;
     [SerializeField] private AudioClip unlock;
+    public event Action IsUnlocked;
+
     private AudioSource audioSource;
     void Awake()
     {
@@ -68,6 +71,6 @@ public class KeypadController : MonoBehaviour
         UpdateDisplay();
     }
     private void doSomething(){
-
+        IsUnlocked?.Invoke();
     }
 }
