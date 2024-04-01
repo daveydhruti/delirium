@@ -8,10 +8,6 @@ public class SafeRoomManager : MonoBehaviour
     [SerializeField] private List<SafeRoom> safeRooms;
     [SerializeField] private GameManager gameManager;
 
-
-
-    public bool lightOn = true;
-
     public void ToggleSafeRoomLight(bool isOn)
     {
         foreach (SafeRoom safeRoom in safeRooms)
@@ -22,31 +18,31 @@ public class SafeRoomManager : MonoBehaviour
 
     void Update() {
         if (gameManager.playerInTimerRunning && gameManager.playerOutTimerRunning) {
-            if (!lightOn) {
+            if (!gameManager.isSafeRoomActive) {
                 ToggleSafeRoomLight(true);
-                lightOn = true;
+                gameManager.isSafeRoomActive = true;
             }
         } else if (gameManager.playerInTimerRunning) {
             ToggleSafeRoomLight(true);
-            if (!lightOn) {
+            if (!gameManager.isSafeRoomActive) {
                 ToggleSafeRoomLight(true);
-                lightOn = true;
+                gameManager.isSafeRoomActive = true;
             }
         } else if (gameManager.playerOutTimerRunning) {
-            if (lightOn) {
+            if (gameManager.isSafeRoomActive) {
                 ToggleSafeRoomLight(false);
-                lightOn = false;
+                gameManager.isSafeRoomActive = false;
             }
         } else {
             if (gameManager.isPlayerInSafeRoom) { 
-                if (lightOn) {
+                if (gameManager.isSafeRoomActive) {
                     ToggleSafeRoomLight(false);
-                    lightOn = false;
+                    gameManager.isSafeRoomActive = false;
                 }
             } else {
-                if (!lightOn) {
+                if (!gameManager.isSafeRoomActive) {
                     ToggleSafeRoomLight(true);
-                    lightOn = true;
+                    gameManager.isSafeRoomActive = true;
                 }
             }
         }

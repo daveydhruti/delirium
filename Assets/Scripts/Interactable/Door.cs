@@ -7,12 +7,30 @@ public class Door : InteractionMaster{
     private bool isClosing = false;
     [SerializeField] private bool hasKey = false;
     private bool isUnlocked = false;
+    [SerializeField] private bool isGated = false;
     [SerializeField] private KeypadController keypadController;
+    [SerializeField] private SequencePuzzleManager GateCondition;
 
     private Animator animator;
     void OnEnable()
     {
-        keypadController.IsUnlocked += () => OnUnlocked();
+        if(hasKey){
+            keypadController.IsUnlocked += () => OnUnlocked();
+        }
+        if(isGated){
+            GateCondition.OnPuzzleCompleted += () => OnUnlocked();
+        }
+        
+    }
+     void OnDisable()
+    {
+        if(hasKey){
+            keypadController.IsUnlocked -= () => OnUnlocked();
+        }
+        if(isGated){
+            GateCondition.OnPuzzleCompleted -= () => OnUnlocked();
+        }
+
     }
     private void Awake()
     {
@@ -29,6 +47,16 @@ public class Door : InteractionMaster{
             Debug.Log("heree");
             open = !open;
             animator.SetBool("isOpen",open);
+        }
+        else if(isGated){
+            if(!isUnlocked){
+                message = "Locked";
+            }
+            else{
+                message = "F to " + (open ? "Open" : "Close");
+                open = !open;
+                animator.SetBool("isOpen",open);
+            }
         }
         else{
             if(!isUnlocked){

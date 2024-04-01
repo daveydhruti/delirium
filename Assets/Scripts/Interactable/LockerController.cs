@@ -6,7 +6,7 @@ public class LockerController : MonoBehaviour
 {
     private Animator animator;
     private AudioSource audioSource;
-
+    
     void Awake()
     {
         animator = GetComponent<Animator>();

@@ -67,6 +67,7 @@ public Vector3 DirFromAngle(float angleInDegrees, bool angleIsGlobal)
 
     foreach (var player in playersInView)
     {
+        Debug.Log("detect");
         Vector3 dirToPlayer = (player.transform.position - transform.position).normalized;
         if (Vector3.Angle(transform.forward, dirToPlayer) < viewAngle / 2)
         {
@@ -77,7 +78,7 @@ public Vector3 DirFromAngle(float angleInDegrees, bool angleIsGlobal)
                 if (!hasSeenPlayer)
                 {
                     hasSeenPlayer = true;
-                    animator.SetBool("SeePlayer", true); // Using SetBool for continuous state
+                    animator.SetTrigger("SeePlayer");
                     if (!audioSource.isPlaying)
                     {
                         audioSource.PlayOneShot(laughClip);

@@ -18,12 +18,15 @@ public class SequencePuzzleManager : MonoBehaviour
     public List<Container> Completion = new List<Container>();
     [SerializeField] private ObjectiveTracker objectiveTracker;
     public bool complete = false;
+    [SerializeField] private LockerController lockerController;
     public event Action OnPuzzleCompleted;
+
 
     [SerializeField] private bool debugCheat = false;
 
 void Update(){
     if((Completion.Count == 4 && !complete) || debugCheat && !complete){
+        lockerController.OpenLocker();
         Debug.Log("Yaya");
         complete = true;
         OnPuzzleCompleted?.Invoke();

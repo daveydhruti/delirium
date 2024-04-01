@@ -5,34 +5,34 @@ using UnityEngine.Rendering.Universal;
 
 public class CutsceneEffectsController : MonoBehaviour
 {
-    public Volume volume;
-    private ChromaticAberration chromaticAberration;
-    private LensDistortion lensDistortion;
-    private Vignette vignette;
+        public Volume volume;
+        private ChromaticAberration chromaticAberration;
+        private LensDistortion lensDistortion;
+        private Vignette vignette;
 
-    private void Start()
-    {
-        // Make sure volume is not null
-        if (volume == null)
+        private void Start()
         {
-            Debug.LogError("Volume not set on the script.");
-            return;
+            // Make sure volume is not null
+            if (volume == null)
+            {
+                Debug.LogError("Volume not set on the script.");
+                return;
+            }
+
+            // Get the settings from the volume
+            if (!volume.profile.TryGet(out chromaticAberration))
+                Debug.LogError("ChromaticAberration is not set on the volume.");
+            
+            if (!volume.profile.TryGet(out lensDistortion))
+                Debug.LogError("LensDistortion is not set on the volume.");
+            
+            if (!volume.profile.TryGet(out vignette))
+                Debug.LogError("Vignette is not set on the volume.");
+
+            // Start the effect coroutines
+            StartCoroutine(RandomChromaticAberrationAndLensDistortion(27f));
+            StartCoroutine(GradualVignetteIntensity(17.6667f, 28f - 17.6667f, 0.2f, 1f));
         }
-
-        // Get the settings from the volume
-        if (!volume.profile.TryGet(out chromaticAberration))
-            Debug.LogError("ChromaticAberration is not set on the volume.");
-        
-        if (!volume.profile.TryGet(out lensDistortion))
-            Debug.LogError("LensDistortion is not set on the volume.");
-        
-        if (!volume.profile.TryGet(out vignette))
-            Debug.LogError("Vignette is not set on the volume.");
-
-        // Start the effect coroutines
-        StartCoroutine(RandomChromaticAberrationAndLensDistortion(27f));
-        StartCoroutine(GradualVignetteIntensity(17.6667f, 28f - 17.6667f, 0.2f, 1f));
-    }
 
     private IEnumerator RandomChromaticAberrationAndLensDistortion(float duration)
     {

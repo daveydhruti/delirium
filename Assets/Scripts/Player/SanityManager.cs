@@ -5,20 +5,43 @@ using UnityEngine.UI;
 
 public class SanityManager : MonoBehaviour
 {
-    [SerializeField] private float sanity = 100f; 
+    public float sanity = 100f; 
     [SerializeField] private float decayRate = 0.65f; 
+    [SerializeField] private float increaseRate = 0.5f;
     [SerializeField] private SanitySlider sanitySliderUI;
+
+    [SerializeField] private GameObject lurker;
+
+    private GameManager gameManager;
+
+    void Awake()
+    {
+        gameManager = GetComponent<GameManager>();
+        if (gameManager == null){
+            Debug.LogError("GameManager not found1");
+        }
+    }
 
     void Update()
     {
-
+        if (sanity < 50){
+            // enable lurker 
+            lurker.SetActive(true);
+        }
+        
         if (sanity > 0){
-            sanity -= decayRate * Time.deltaTime; 
+            if (gameManager.isPlayerInSafeRoom && gameManager.isSafeRoomActive){
+                sanity += increaseRate * Time.deltaTime;
+            }
+            else {
+                sanity -= decayRate * Time.deltaTime; 
+            }
         }
         else{
             sanity = 0;
-
+            gameManager.GameOver();
         }
+
         if (sanitySliderUI != null){
             sanitySliderUI.SetSanityLevel(sanity);
         }

@@ -1818,6 +1818,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6459349455877096377, guid: 58b8516cc0aec3b49b986c93cac40dde, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6459349455877096377, guid: 58b8516cc0aec3b49b986c93cac40dde, type: 3}
       propertyPath: m_fontSize
       value: 20.05
       objectReference: {fileID: 0}

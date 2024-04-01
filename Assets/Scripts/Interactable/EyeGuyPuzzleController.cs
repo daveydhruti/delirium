@@ -8,12 +8,13 @@ public class EyeGuyPuzzleController : MonoBehaviour
     private int eyeGuysDestroyed = 0;
     private bool puzzleActive = false;
     public event Action OnPuzzleCompleted;
-
+    [SerializeField] private LockerController lockerController;
     [SerializeField] private PlayerInventory playerInventory;
 
     private void PuzzleCompleted()
     {
         Debug.Log("All EyeGuys have been destroyed. Puzzle Completed!");
+        lockerController.OpenLocker();
         OnPuzzleCompleted?.Invoke();
     }
 
