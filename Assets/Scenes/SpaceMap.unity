@@ -13238,7 +13238,8 @@ PrefabInstance:
       propertyPath: interactText
       value: 
       objectReference: {fileID: 320638042}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 714394201408361135, guid: 83fba5e20c47a554aa63a7ab3e7955bc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
