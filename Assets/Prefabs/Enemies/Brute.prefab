@@ -353,9 +353,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentState: {fileID: 8814463569151752898}
-  isPlayerInSafeRoom: 0
-  playerInTimerRunning: 0
-  playerOutTimerRunning: 0
   following: 0
   capsule: {fileID: 1455408545525558049}
   agent: {fileID: 3841967316042236709}

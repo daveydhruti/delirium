@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-
 public class Door : InteractionMaster{
     private bool open;
     private bool isClosing = false;
@@ -40,11 +39,8 @@ public class Door : InteractionMaster{
                 open = !open;
                 animator.SetBool("isOpen",open);
             }
-
-
             }
         }
-
     void OnControllerColliderHit(ControllerColliderHit hit){
         if (hit.gameObject == gameObject && isClosing){
             Vector3 pushDirection = hit.moveDirection;

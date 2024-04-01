@@ -49,5 +49,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  - {fileID: 0}
   canvasAnimator: {fileID: 0}
   objText: {fileID: 0}
