@@ -659,6 +659,7 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 2536836330525042737, guid: 83fba5e20c47a554aa63a7ab3e7955bc, type: 3}
     - {fileID: 4513135920184457103, guid: 83fba5e20c47a554aa63a7ab3e7955bc, type: 3}
+    - {fileID: 6126060247036618941, guid: 83fba5e20c47a554aa63a7ab3e7955bc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8000358549397754843, guid: 83fba5e20c47a554aa63a7ab3e7955bc, type: 3}
@@ -3240,7 +3241,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9211127796325316853, guid: 5f6d69b765f051744b368522c21e7ccd, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

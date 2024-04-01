@@ -1,7 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.ShaderGraph.Internal;
-using UnityEditorInternal;
 using UnityEngine;
 using System;
 
