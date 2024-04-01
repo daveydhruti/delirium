@@ -30,6 +30,6 @@ public class GameOver : MonoBehaviour
     public void RestartGame()
     {
         // reload the scene
-        UnityEngine.SceneManagement.SceneManager.LoadScene("SpaceMap");
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
