@@ -7,12 +7,6 @@ public class StateManager : MonoBehaviour
 {
     public State currentState;
     private GameManager gameManager;
-    // Safe Room 
-    public bool isPlayerInSpawnRoom = true;
-    public bool isPlayerInSafeRoom = false;
-    public bool playerInTimerRunning = false; // Flag to track if the player in timer is running
-    public bool playerOutTimerRunning = false; // Flag to track if the player out timer is running
-
 
     // waypoint 
     private GameObject[] waypoints;
@@ -61,19 +55,25 @@ public class StateManager : MonoBehaviour
 
     private void RunStateMachine() 
     {
-        if (isPlayerInSpawnRoom) {
+        if (gameManager.isPlayerInSafeRoom && (gameManager.playerInTimerRunning || gameManager.playerOutTimerRunning)) {
+            
+        }
+        if (gameManager.isPlayerInSpawnRoom) {
             GoToWaypoint();
+
             return;
         }
         
-        if (isPlayerInSafeRoom)
+        if (gameManager.isPlayerInSafeRoom)
         {
-            if (!playerInTimerRunning)
+            if (!gameManager.playerInTimerRunning)
             {
                 GoToNextState();
                 following = true;
+
             } else {
                 GoToWaypoint();
+
                 following = false;
             }
         }

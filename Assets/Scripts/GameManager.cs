@@ -8,7 +8,12 @@ public class GameManager : MonoBehaviour
 
     public GameOver gameOverScreen;
 
+    public bool isPlayerInSpawnRoom = true;
     public bool isPlayerInSafeRoom = false;
+    public bool playerInTimerRunning = false; // Flag to track if the player in timer is running
+    public bool playerOutTimerRunning = false; // Flag to track if the player out timer is running
+
+
 
     IEnumerator Wait()
     {
