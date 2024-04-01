@@ -540,6 +540,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7293139086794156790, guid: 17bba291244e158459ec82176a64ca86, type: 3}
+--- !u!1 &78125673 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3690954293832478236, guid: f2c19fcdab79945d08966a4ed3e0a477, type: 3}
+  m_PrefabInstance: {fileID: 1014735717}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &84038610
 GameObject:
   m_ObjectHideFlags: 0
@@ -5297,6 +5302,17 @@ Transform:
   - {fileID: 512345652}
   m_Father: {fileID: 659523197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &845802716 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8395766797129611554, guid: d46004b1f4c6e424db1da2ab939fad7e, type: 3}
+  m_PrefabInstance: {fileID: 3197312082464404873}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &853724881 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2412935864004038215, guid: 17bba291244e158459ec82176a64ca86, type: 3}
@@ -9720,6 +9736,7 @@ GameObject:
   - component: {fileID: 1735181464}
   - component: {fileID: 1735181463}
   - component: {fileID: 1735181465}
+  - component: {fileID: 1735181466}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -9745,6 +9762,7 @@ MonoBehaviour:
   isPlayerInSafeRoom: 0
   playerInTimerRunning: 0
   playerOutTimerRunning: 0
+  isSafeRoomActive: 1
 --- !u!4 &1735181461
 Transform:
   m_ObjectHideFlags: 0
@@ -9778,7 +9796,6 @@ MonoBehaviour:
   - {fileID: 338537554}
   - {fileID: 1704472459}
   gameManager: {fileID: 1735181460}
-  lightOn: 1
 --- !u!82 &1735181463
 AudioSource:
   m_ObjectHideFlags: 0
@@ -9901,8 +9918,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sanity: 100
-  decayRate: 0.65
+  decayRate: 10
+  increaseRate: 0.5
   sanitySliderUI: {fileID: 1831520635}
+  lurker: {fileID: 78125673}
+--- !u!114 &1735181466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735181459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 705811227f3fed848945010f9509ec61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volume: {fileID: 845802716}
 --- !u!1 &1792984042 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1245295426254710733, guid: 17bba291244e158459ec82176a64ca86, type: 3}
