@@ -1,0 +1,359 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7245055599823146595
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4295151005601184597}
+  m_Layer: 0
+  m_Name: DataLogs
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4295151005601184597
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7245055599823146595}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 68.96911, y: -3.3771129, z: -83.18179}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1099455167502537589}
+  - {fileID: 6537188952377212688}
+  - {fileID: 741906942021848501}
+  - {fileID: 2762082535712763287}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &483122754694146125
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4295151005601184597}
+    m_Modifications:
+    - target: {fileID: 5666492144704231665, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_Name
+      value: Datalog 1 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -0.43571138
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.035568275
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.56020033
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -61.985
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.157
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 63.21
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8509081429025227189, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: content
+      value: 'Log 1: Personal Log - Initial Hope   Date: [Redacted]   Landing was
+        rough, but the real test came when I found a potential water source. My heart
+        raced as I took the first sip. It was a moment of triumph, short-lived as
+        the world spun and darkness took me. As I slipped into unconsciousness, the
+        ship''s emergency alarm blared, a sequence cut short, leaving only the first
+        digit echoing in my mind - a "3". It was a cruel reminder of the thin line
+        between hope and despair.'
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+--- !u!4 &6537188952377212688 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+  m_PrefabInstance: {fileID: 483122754694146125}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6002923940396794920
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4295151005601184597}
+    m_Modifications:
+    - target: {fileID: 5666492144704231665, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_Name
+      value: Datalog 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -152.6181
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.1151128
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 56.348793
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8509081429025227189, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: content
+      value: 'Log 2: Personal Log - Awakening to Nightmare  Date: [Redacted for effect] 
+        I awoke from my collapse with the world around me distorted, my mind a haze.
+        The ship''s interior, once familiar, now seemed alien. In my delirium, I
+        checked the ship''s clock, its digital display glitching, freezing on "0"
+        before I lost consciousness again. Time, it seems, has stopped or perhaps
+        it''s just me, trapped in this never-ending loop of horror.'
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+--- !u!4 &1099455167502537589 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+  m_PrefabInstance: {fileID: 6002923940396794920}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6217060184425306856
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4295151005601184597}
+    m_Modifications:
+    - target: {fileID: 5666492144704231665, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_Name
+      value: Datalog 1 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -0.29963437
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.024459947
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.3852442
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -129.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.807
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -15.192
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6692858
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7430051
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -95.976
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8509081429025227189, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: content
+      value: 'Log 3: Personal Log - Echoes of Sanity  Date: [Redacted for effect] 
+        In the depths of my hallucinations, a moment of clarity emerged. I attempted
+        to record a distress message, my voice barely a whisper amidst the chaos.
+        The beacon, set to auto-loop, repeated my plea, but all that came through
+        was a fragmented code, the number "1" repeating over and over, a lone digit
+        in the vastness of space, mirroring my isolation.'
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+--- !u!4 &741906942021848501 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+  m_PrefabInstance: {fileID: 6217060184425306856}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8815871364138728138
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4295151005601184597}
+    m_Modifications:
+    - target: {fileID: 5666492144704231665, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_Name
+      value: Datalog 1 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -0.43571138
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.035568275
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.56020033
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -107.17
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.421
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 76.14
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8509081429025227189, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+      propertyPath: content
+      value: 'Log 4: Personal Log - Descent Into Madness  Date: [Redacted for effect] 
+        The hallucinations have grown more vivid, more terrifying. In a rare moment
+        of lucidity, I found myself sketching the monstrous visions that haunt me.
+        Each creature, more ghastly than the last, seemed to have four distinct,
+        horrifying features. The number "4" seemed to manifest across the pages,
+        a recurring theme in this gallery of nightmares, perhaps a sign or a key
+        to understanding this madness.  '
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+--- !u!4 &2762082535712763287 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6632860117970638685, guid: 4619f7244ef2c9b4bbd94a2e65b48cfb, type: 3}
+  m_PrefabInstance: {fileID: 8815871364138728138}
+  m_PrefabAsset: {fileID: 0}

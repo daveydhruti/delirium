@@ -19,6 +19,7 @@ public class DeployAsteroids : MonoBehaviour
     public GameObject AsteroidCanvas;
     private int score;
     public event Action OnPuzzleComplete;
+    [SerializeField] private LockerController lockerController;
     // Start is called before the first frame update
     void Start()
     {
@@ -61,6 +62,7 @@ public class DeployAsteroids : MonoBehaviour
             //Sounds
             isComplete = true;
             AsteroidCanvas.SetActive(false);
+            lockerController.OpenLocker();
             OnPuzzleComplete?.Invoke();
 
         }
