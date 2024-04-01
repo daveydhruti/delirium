@@ -16,9 +16,10 @@ public class ObjectiveTracker : MonoBehaviour
 
     private void Start()
     {    
-        objectives.Enqueue("Memory");
-        objectives.Enqueue("Lazer Puzzle");
-        objectives.Enqueue("Confront Eye Guy");
+        objectives.Enqueue("Unlock the door");
+        objectives.Enqueue("Destroy the asteroids");
+        objectives.Enqueue("Charge the lazer Grid");
+        objectives.Enqueue("Kill the imps");
 
         SequencePuzzleManager sequencePuzzleManager = puzzles[0].GetComponent<SequencePuzzleManager>();
         DeployAsteroids deployAsteroids = puzzles[1].GetComponent<DeployAsteroids>();

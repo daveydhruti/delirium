@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SpaceMap.unity
     guid: b71f4bbd7ba9f2a46acd65a99f505e9c
+  - enabled: 1
+    path: Assets/Scenes/FinalCutscene.unity
+    guid: d59e1ea83368e62428ba090921ee498c
   m_configObjects: {}
