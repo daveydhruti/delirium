@@ -8,6 +8,8 @@ public class GameManager : MonoBehaviour
 
     public GameOver gameOverScreen;
 
+    public bool isPlayerInSafeRoom = false;
+
     IEnumerator Wait()
     {
         yield return new WaitForSeconds(2);
