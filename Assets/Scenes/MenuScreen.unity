@@ -1336,6 +1336,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LoadingCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 7249098620262320828, guid: da73d68c3e3476e4abc07ba42c9841a4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8144783877990457069, guid: da73d68c3e3476e4abc07ba42c9841a4, type: 3}
       propertyPath: m_Pivot.x
       value: 0

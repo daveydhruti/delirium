@@ -22,4 +22,5 @@ public class Loading : MonoBehaviour {
             yield return null;
         }
     }
+    
 }
