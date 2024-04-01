@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using SoundNS;
 
 public class corePickup : PickUpItem
 {
@@ -31,6 +32,7 @@ public class corePickup : PickUpItem
         if (collider != null){
             collider.enabled = true;
         }
-
+        var sound = new Sound(transform.position, 45f, Sound.SoundType.Throwable);
+        Sounds.MakeSound(sound);
     }
 }
