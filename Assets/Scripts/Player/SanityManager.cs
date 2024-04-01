@@ -14,16 +14,21 @@ public class SanityManager : MonoBehaviour
 
     private GameManager gameManager;
 
+    private bool isGameManagerNull = false;
     void Awake()
     {
         gameManager = GetComponent<GameManager>();
         if (gameManager == null){
-            Debug.LogError("GameManager not found1");
+            isGameManagerNull = true;
         }
     }
 
     void Update()
     {
+        if (isGameManagerNull){
+            return;
+        }
+        
         if (sanity < 50){
             // enable lurker 
             lurker.SetActive(true);
