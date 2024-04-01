@@ -5626,6 +5626,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1975097463}
   - component: {fileID: 1975097462}
+  - component: {fileID: 1975097464}
   m_Layer: 0
   m_Name: Timeline
   m_TagString: Untagged
@@ -5713,6 +5714,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1975097464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1975097461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc6c081db77a8bb42b9e981b59e83cb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1985196154 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4075009786340904475, guid: aa145a93146e22b43995bae7a2814f5f, type: 3}
