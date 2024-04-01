@@ -10,6 +10,7 @@ public class ShootingPlayer : MonoBehaviour
     public float bulletSpeed = 50;
     Vector2 lookDirection;
     float lookAngle;
+    public TextMeshPro ScoreCounter;
     // Start is called before the first frame update
     void Start()
     {
