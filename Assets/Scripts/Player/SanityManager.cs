@@ -30,7 +30,7 @@ public class SanityManager : MonoBehaviour
         }
         
         if (sanity > 0){
-            if (gameManager.isPlayerInSafeRoom && gameManager.isSafeRoomActive){
+            if (gameManager.isPlayerInSafeRoom){
                 sanity += increaseRate * Time.deltaTime;
             }
             else {
