@@ -82,6 +82,7 @@ MonoBehaviour:
   - {fileID: 222344088254721076}
   - {fileID: 5228727267500390240}
   - {fileID: 3728602314876722469}
+  lockerController: {fileID: 0}
   playerInventory: {fileID: 0}
 --- !u!1 &8668948137346998747
 GameObject:
@@ -132,11 +133,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1034923933324033266, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: viewAngle
-      value: 14.8
+      value: 21.3
       objectReference: {fileID: 0}
     - target: {fileID: 1034923933324033266, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: viewRadius
-      value: 8.47
+      value: 12.04
       objectReference: {fileID: 0}
     - target: {fileID: 5192182228643451998, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: m_LocalPosition.x
@@ -184,6 +185,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5358854749969884257, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5729349659841670120, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
+      propertyPath: m_IsKinematic
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -247,11 +252,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1034923933324033266, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: viewAngle
-      value: 10.29
+      value: 21.3
       objectReference: {fileID: 0}
     - target: {fileID: 1034923933324033266, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: viewRadius
-      value: 6.33
+      value: 15.4
       objectReference: {fileID: 0}
     - target: {fileID: 1056692539456705925, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -371,6 +376,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5358854749969884257, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5729349659841670120, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
+      propertyPath: m_IsKinematic
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6779134350938933729, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
@@ -514,11 +523,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1034923933324033266, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: viewAngle
-      value: 14
+      value: 21.3
       objectReference: {fileID: 0}
     - target: {fileID: 1034923933324033266, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: viewRadius
-      value: 9.6
+      value: 14.68
       objectReference: {fileID: 0}
     - target: {fileID: 5192182228643451998, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: m_LocalPosition.x
@@ -568,6 +577,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5729349659841670120, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -593,11 +606,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1034923933324033266, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: viewAngle
-      value: 13.06
+      value: 21.3
       objectReference: {fileID: 0}
     - target: {fileID: 1034923933324033266, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: viewRadius
-      value: 9.2
+      value: 16.68
       objectReference: {fileID: 0}
     - target: {fileID: 5192182228643451998, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: m_LocalPosition.x
@@ -645,6 +658,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5358854749969884257, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5729349659841670120, guid: 8d63558358dc59e40a1da74f1fff9685, type: 3}
+      propertyPath: m_IsKinematic
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []

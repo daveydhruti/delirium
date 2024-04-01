@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 using System;
 public class KeypadController : MonoBehaviour
 {
-    public string correctPassword = "7158";
+    public string correctPassword = "3014";
     private string enteredPassword = "";
     public TextMeshPro displayText;
     [SerializeField] private Material keypadMaterial;

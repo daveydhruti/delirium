@@ -10,27 +10,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -4216859302048453862, guid: 65fb86f734ce568408b3eaad4fca1b60, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.1767999
+      value: 1.3848583
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 65fb86f734ce568408b3eaad4fca1b60, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.1767999
+      value: 1.3848583
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 65fb86f734ce568408b3eaad4fca1b60, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.1768001
+      value: 0.223592
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 65fb86f734ce568408b3eaad4fca1b60, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.2900009
+      value: -43.110664
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 65fb86f734ce568408b3eaad4fca1b60, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.09996
+      value: -1.453
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 65fb86f734ce568408b3eaad4fca1b60, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -21.670002
+      value: -6.3716
       objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 65fb86f734ce568408b3eaad4fca1b60, type: 3}
       propertyPath: m_LocalRotation.w
@@ -233,8 +233,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isPickupable: 0
   message: F to Open
-  hasKey: 0
+  hasKey: 1
+  isGated: 0
   keypadController: {fileID: 0}
+  GateCondition: {fileID: 0}
 --- !u!65 &2694199522082701648
 BoxCollider:
   m_ObjectHideFlags: 0
