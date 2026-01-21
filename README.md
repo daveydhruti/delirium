@@ -41,3 +41,8 @@ This document lists the 3D models and audio assets used in the project, along wi
 - **Mocking Demon Laugh Growl.mp3** by nigelnix. Licensed under Creative Commons 0.
 - **GROSS IMPACT** by magnuswaker. Licensed under Creative Commons 0.
 
+# Contributers
+- dhd2000 - Myself (old account)
+- [gcc-hw](https://github.com/gcc2000-hw)
+- [rk119](https://github.com/rk119)
+- [Abhinav-kk](https://github.com/Abhinav-kk)
